@@ -3745,6 +3745,7 @@ function authErrText(code){
     INVALID_LOGIN_CREDENTIALS:'Correo o contraseña incorrectos.',
     USER_DISABLED:'Esta cuenta ha sido deshabilitada.',
     EMAIL_EXISTS:'Ese correo ya está registrado. Prueba a iniciar sesión.',
+    EMAIL_EXISTS_WRONG_PASS:'Ese correo ya existe en el sistema con otra contraseña. Pulsa «Iniciar sesión» y usa «¿Olvidaste tu contraseña?» para restablecerla.',
     WEAK_PASSWORD:'La contraseña debe tener al menos 6 caracteres.',
     INVALID_EMAIL:'El formato del correo electrónico no es válido.',
     TOO_MANY_ATTEMPTS_TRY_LATER:'Demasiados intentos. Espera unos minutos e inténtalo de nuevo.'
@@ -3841,7 +3842,29 @@ function authSubmit(){
       return;
     }
     fbAuthPost('accounts:signUp',{email:email,password:pass,returnSecureToken:true}).then(function(d){
-      if(d.error)throw new Error(d.error.message||'ERROR');
+      if(d.error){
+        if(d.error.message==='EMAIL_EXISTS'){
+          return fbAuthPost('accounts:signInWithPassword',{email:email,password:pass,returnSecureToken:true}).then(function(d2){
+            if(d2.error)throw new Error('EMAIL_EXISTS_WRONG_PASS');
+            var sess2={uid:d2.localId,email:email,idToken:d2.idToken,refreshToken:d2.refreshToken,exp:Date.now()+((parseInt(d2.expiresIn,10)||3600)-120)*1000};
+            return authFetchProfile(d2.localId,d2.idToken).then(function(prof2){
+              var isMainAdm=(email===FB_ADMIN_EMAIL.toLowerCase());
+              var nowIso=new Date().toISOString();
+              if(!prof2){
+                prof2={email:email,nip:nip,nombre:nom,rol:isMainAdm?'admin':'agente',estado:isMainAdm?'activo':'pendiente',creado:nowIso,ultimoAcceso:nowIso};
+                return authWriteProfile(d2.localId,d2.idToken,prof2).then(function(){
+                  if(isMainAdm){authEnterApp(prof2,sess2);}
+                  else{authSetMode('in');authMsg('<b>Solicitud reenviada correctamente.</b><br>Tu cuenta (NIP '+esc(nip)+') está <b>pendiente de autorización</b> por el administrador.','ok');}
+                });
+              }
+              if(prof2.estado==='activo'){authEnterApp(prof2,sess2);}
+              else if(prof2.estado==='pendiente'){authSetMode('in');authMsg('<b>Tu solicitud ya está registrada</b> y pendiente de autorización por el administrador.','warn');}
+              else{authSetMode('in');authMsg('<b>Tu cuenta está bloqueada.</b><br>Pide al administrador que pulse <b>«Reactivar acceso»</b> en el panel de Usuarios (pestaña Bloqueados).','err');}
+            });
+          });
+        }
+        throw new Error(d.error.message||'ERROR');
+      }
       var isMainAdm=(email===FB_ADMIN_EMAIL.toLowerCase());
       var nowIso=new Date().toISOString();
       var prof={
