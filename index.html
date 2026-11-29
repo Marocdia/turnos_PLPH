@@ -1630,6 +1630,131 @@ td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
    </div>
   </div>
 
+  <!-- MÓDULO VEHÍCULOS EXTRANJEROS (HUB ESCALABLE + PROTOCOLO PARA MATRICULACIÓN) -->
+  <div id="extranjeros" class="hide wrap-sm">
+   <div class="view-hd">
+    <div>
+     <h2 id="ve-title"></h2>
+     <div style="font-size:12px;color:var(--mut);margin-top:2px" id="ve-sub">Ley 38/1992 (II.EE.) · CAU Regl. UE 952/2013 · RGVeh · RDL 8/2004 · Convenios Ginebra y Viena</div>
+    </div>
+    <button class="btn sec" onclick="veBack()" id="btn-back-ve"></button>
+   </div>
+
+   <!-- HUB PRINCIPAL VEHÍCULOS EXTRANJEROS (ESCALABLE PARA FUTUROS BOTONES) -->
+   <div id="ve-hub" class="pc-panel">
+    <div class="pc-opts" style="grid-template-columns:1fr;gap:10px">
+     <div class="dtile act" style="padding:16px 14px" onclick="veOpen('proto')">
+      <div class="ib c-teal" style="width:46px;height:46px" id="ve-ic-proto"></div>
+      <div class="txt">
+       <div class="tt"><span>PROTOCOLO PARA MATRICULACIÓN</span></div>
+       <div class="ts" style="white-space:normal">Guía didáctica paso a paso para el agente: determinar en minutos si un vehículo extranjero puede circular, requiere Acta de 5 días, denuncia/inmovilización o intervención para Aduanas</div>
+      </div>
+     </div>
+    </div>
+   </div>
+
+   <!-- SUBMÓDULO 1: PROTOCOLO PARA MATRICULACIÓN -->
+   <div id="ve-proto" class="hide pc-panel">
+    <div class="tabs" id="ve-tabs">
+     <button type="button" class="tab on" data-vt="asist" onclick="veTab('asist')" id="ve-tab-asist"></button>
+     <button type="button" class="tab" data-vt="guia" onclick="veTab('guia')" id="ve-tab-guia"></button>
+     <button type="button" class="tab" data-vt="docs" onclick="veTab('docs')" id="ve-tab-docs"></button>
+    </div>
+
+    <!-- PESTAÑA 1: ASISTENTE DIDÁCTICO PASO A PASO -->
+    <div id="ve-t-asist">
+     <div id="ve-trail" class="chips" style="margin-top:0"></div>
+     <div id="ve-stage"></div>
+    </div>
+
+    <!-- PESTAÑA 2: RESIDENCIA, PLAZOS Y TERRITORIOS TAC -->
+    <div id="ve-t-guia" class="hide">
+     <div class="pc-card">
+      <div class="card-hd" style="margin-bottom:6px">Regla de Oro para el Agente (Sin complicaciones)</div>
+      <div class="pc-alert gold" style="margin-top:4px">
+       <div><b>NO IMPORTA DE QUIÉN SEA EL COCHE, SINO QUIÉN LO USA EN ESPAÑA (Art. 67 Ley 38/1992):</b> Un residente en España NO puede conducir de forma habitual un vehículo con matrícula extranjera, aunque el coche esté a nombre de un familiar o de un no residente. Si lo conduce un <b>no residente</b> (turista), no existe obligación de matricularlo.</div>
+      </div>
+      <div class="dr-lbl" style="margin-top:10px">1. ¿Cómo saber en calle si el conductor es RESIDENTE en España?</div>
+      <ul style="margin:4px 0 10px;padding-left:18px;font-size:13px;color:#cfd9ea;line-height:1.5">
+       <li><b>Padrón Municipal (Art. 16 Ley 7/1985):</b> Prueba pública y fehaciente de residencia habitual en el municipio.</li>
+       <li><b>TIE / Certificado Registro UE:</b> Permiso de residencia en vigor o alta como residente comunitario.</li>
+       <li><b>Permanencia &gt; 183 días/año (Art. 9 Ley IRPF) o ≥ 185 días (RGCond DA 2ª):</b> También acreditable por <b>denuncias de tráfico anteriores</b> (Oficio DGT 25/01/2012).</li>
+       <li><b>Núcleo de intereses o familia:</b> Trabajo, negocio/establecimiento en España, o cónyuge no separado e hijos menores residiendo en España.</li>
+       <li><b>Empresas (Art. 8 Ley 27/2014):</b> Constituida en España, domicilio social o sede de dirección efectiva aquí.</li>
+      </ul>
+
+      <div class="dr-lbl" style="margin-top:10px">2. Los únicos dos plazos para matricular (Art. 65.1.d Ley 38/1992)</div>
+      <div style="overflow-x:auto">
+       <table>
+        <tr><th>Supuesto</th><th>Plazo</th><th>Requisitos / Cómo contar los días</th></tr>
+        <tr><td><b>Regla general</b><br><small>Residente compra o trae coche del extranjero</small></td><td><b>30 días</b></td><td>Desde la introducción en España. Si no consta fecha de entrada, se toma la <b>fecha posterior</b> entre: (1) adquisición del vehículo o (2) inicio de residencia en España.</td></tr>
+        <tr><td><b>Traslado de residencia</b><br><small>Art. 66.1.n Ley 38/1992</small></td><td><b>60 días</b></td><td>Solo si cumple exención: vivir fuera ≥ <b>12 meses</b> seguidos, haber usado el coche fuera ≥ <b>6 meses</b>, sin exención en origen y no venderlo en 12 meses. Si no cumple, son <b>30 días</b>.</td></tr>
+       </table>
+      </div>
+      <div class="pc-alert red" style="margin-top:10px">
+       <div><b>MITO FALSO — «Los coches de fuera de la UE tienen 6 meses para matricular»:</b> <b>FALSO.</b> Todo residente en España tiene <b>30 o 60 días</b> para matricular, venga el coche de la UE o de fuera (AEAT). Los <b>6 meses</b> son únicamente el plazo máximo del régimen aduanero de Importación Temporal (Regl. UE 2015/2446) para declarar el DUA o sacar el vehículo de la UE.</div>
+      </div>
+
+      <div class="dr-lbl" style="margin-top:10px">3. ¿Qué es el TAC (Territorio Aduanero de la Unión)? · Art. 4 CAU</div>
+      <div style="overflow-x:auto">
+       <table>
+        <tr><th>Zona</th><th>Países / Territorios</th><th>¿Exige DUA / Aduana?</th></tr>
+        <tr><td><b>Dentro del TAC</b><br><small>Libre circulación UE</small></td><td><b>27 países UE</b> (salvo Ceuta y Melilla), <b>Mónaco</b>, <b>Irlanda del Norte</b> y Akrotiri/Dhekelia.</td><td><b>NO</b> (salvo Canarias → Península: sí lleva DUA porque Canarias está fuera del Territorio IVA).</td></tr>
+        <tr><td><b>Uniones Aduaneras / EEE</b></td><td><b>Andorra y San Marino</b> (exento arancel, requiere <b>T2</b>), <b>Turquía</b> (requiere <b>A.TR</b>), <b>Noruega, Islandia y Liechtenstein</b> (EEE: exento arancel, requiere <b>DUA</b>).</td><td><b>SÍ</b> (T2 / A.TR / DUA).</td></tr>
+        <tr><td><b>Fuera del TAC</b><br><small>Terceros países</small></td><td><b>Reino Unido (Gran Bretaña tras Brexit)</b>, <b>Suiza</b>, EE.UU., Marruecos, Ucrania, <b>Ceuta, Melilla y Gibraltar</b>, resto del mundo.</td><td><b>SÍ: DUA obligatorio</b> (arancel + IVA, salvo franquicia por traslado de residencia Regl. 1186/2009).</td></tr>
+       </table>
+      </div>
+     </div>
+    </div>
+
+    <!-- PESTAÑA 3: SEGURO, ITV, PLACAS VERDES Y CONTRABANDO -->
+    <div id="ve-t-docs" class="hide">
+     <div class="pc-card">
+      <div class="card-hd" style="margin-bottom:6px">1. Comprobación del Seguro Extranjero (RDL 8/2004 · RD 1507/2008)</div>
+      <div style="overflow-x:auto">
+       <table>
+        <tr><th>Sistema</th><th>Países</th><th>Qué debe mostrar el conductor</th></tr>
+        <tr><td><b>Sistema Europeo (CMG)</b><br><small>33 países</small></td><td><b>UE (27)</b> + Islandia, Noruega, Liechtenstein + <b>Andorra, Bosnia-Herz., Montenegro, Reino Unido, Serbia y Suiza</b>.</td><td>Basta la <b>póliza en vigor</b> (el CIS no es obligatorio). <b>OJO (Art. 3 RD 1507/2008):</b> si la matrícula está dada de baja o anulada en origen (ej. VED impagado en UK), <b>pierde la cobertura CMG</b> y procede denuncia por falta de seguro.</td></tr>
+        <tr><td><b>Convenio Inter-Bureaux (CIS)</b><br><small>Antigua Carta Verde</small></td><td>Albania, Irán, <b>Marruecos</b>, Moldavia, Macedonia del Norte, Túnez, <b>Turquía</b>, <b>Ucrania</b>.</td><td><b>CIS IMPRESO EN PAPEL OBLIGATORIO</b> (NO vale PDF en móvil), casilla <b>«E» sin tachar</b>, vigencia 15 días–1 año. Sin CIS → obligatorio SEFRON.</td></tr>
+        <tr><td><b>Resto del mundo</b><br><small>Sin convenio</small></td><td>EE.UU., Arabia Saudí, Latinoamérica, etc.</td><td><b>Seguro de Frontera (SEFRON)</b> emitido en el EEE (en España código <b>E 4000</b>, validez 15, 30, 90 o 180 días). Un SEFRON de Marruecos <b>NO vale</b> en España.</td></tr>
+       </table>
+      </div>
+      <div class="pc-alert gold" style="margin-top:8px">
+       <div><b>Vehículos importados del EEE:</b> Tienen consideración de estacionamiento habitual en España durante <b>30 días</b> desde la entrega al comprador y pueden asegurarse temporalmente con Seguro de Frontera (Art. 2.1.e RDL 8/2004). Los vehículos con matrícula española NO pueden circular con seguro marroquí (OFESAUTO).</div>
+      </div>
+     </div>
+
+     <div class="pc-card">
+      <div class="card-hd" style="margin-bottom:6px">2. Permiso de Circulación, Distintivo e ITV en Circulación Internacional</div>
+      <ul style="margin:4px 0 0;padding-left:18px;font-size:13px;color:#cfd9ea;line-height:1.5">
+       <li><b>Permiso extranjero vigente (Ginebra 1949 Art. 18 · Viena 1968 Art. 35 · Art. 50.2 RGVeh):</b> Debe estar en vigor en su país de origen. Si aparece sello <b>«Anulado por exportación»</b> o dado de baja en su registro → carece de autorización válida (<b>Art. 1.2.5A RGVeh + inmovilización</b>).</li>
+       <li><b>Placas y distintivo de país (Viena 1968 Arts. 36–37):</b> Delante y detrás (motos solo detrás) + signo distintivo del Estado en la parte trasera (integrado en placa o adhesivo ovalado).</li>
+       <li><b>ITV en vigor (Art. 10.1 RGVeh):</b> Comprobar la inspección técnica de su país de origen (pegatina/documento). Si está caducada → denuncia Art. 10.1 RGVeh.</li>
+       <li><b>Bastidor (VIN):</b> Comprobar siempre coincidencia de bastidor troquelado/parabrisas y consultar sustracción internacional (especialmente en placas temporales verdes/rojas).</li>
+      </ul>
+     </div>
+
+     <div class="pc-card">
+      <div class="card-hd" style="margin-bottom:6px">3. Cómo regulariza el ciudadano: Placas Verdes (Art. 43 RGVeh)</div>
+      <div style="font-size:13px;color:#cfd9ea;line-height:1.5">
+       <p style="margin:0 0 6px">Si el vehículo está en trámite o inmovilizado por falta de matrícula española, el ciudadano puede obtener en la DGT un <b>Permiso Temporal para Particulares (Placas Verdes: fondo verde <code>P 0000 BBB</code>)</b> de <b>60 días</b> (tasa 20,20 €, prorrogable si la demora no es imputable al titular).</p>
+       <ul style="margin:0;padding-left:18px">
+        <li><b>Pasos para matricular definitivamente:</b> (1) <b>DUA</b> en Aduana (si fuera del TAC o Canarias), (2) <b>ITV previa a matriculación</b> con Certificado de Conformidad (<b>CoC</b>) o ficha reducida/homologación unitaria, (3) <b>Modelo 576</b> (IEDMT o exención) ante AEAT, (4) <b>IVTM</b> municipal y (5) <b>Jefatura Provincial de Tráfico</b>.</li>
+        <li><b>Ojo con placas rojas de empresa (S / V · Arts. 44–48 RGVeh):</b> Carecen de validez si no llevan el <b>Boletín de Circulación</b> rellenado (Art. 45), si no conduce personal de la empresa (Art. 46.2), si llevan carga útil o más de 3 acompañantes compradores (Art. 46.3).</li>
+       </ul>
+      </div>
+     </div>
+
+     <div class="pc-card">
+      <div class="card-hd" style="margin-bottom:6px">4. Contrabando Aduanero (LO 12/1995)</div>
+      <div class="pc-alert red" style="margin:4px 0 0">
+       <div>Importar un vehículo desde fuera del TAC sin declararlo en Aduanas (sin DUA) constituye:<br>• <b>Valor &lt; 150.000 €:</b> Infracción administrativa de contrabando (<b>Art. 11 LO 12/1995</b>).<br>• <b>Valor ≥ 150.000 €:</b> Delito de contrabando.<br><b>Medida obligatoria (Art. 14.2 LO 12/1995):</b> <b>Aprehensión cautelar / intervención del vehículo</b> mediante Acta o Informe, poniéndolo a disposición de la Dependencia de Aduanas e II.EE. de la AEAT.</div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+
   <!-- MÓDULO VMP (HUB ESCALABLE + PROTOCOLO DE ACTUACIÓN VMP / VPL / L1e) -->
   <div id="vmp" class="hide wrap-sm">
    <div class="view-hd">
@@ -3227,7 +3352,8 @@ var SVGS={
   copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
   mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3m-4 0h8"/>',
   edit:'<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>',
-  n2o:'<path d="M10.8 2.5h2.4l.7 3.3h-3.8l.7-3.3z"/><rect x="8.5" y="5.8" width="7" height="2" rx=".8"/><path d="M8.5 7.8h7a2 2 0 0 1 2 2v9.7a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2V9.8a2 2 0 0 1 2-2z"/><path d="M6.5 11.8h11M6.5 17.2h11"/><circle cx="12" cy="14.5" r="1.2"/>'
+  n2o:'<path d="M10.8 2.5h2.4l.7 3.3h-3.8l.7-3.3z"/><rect x="8.5" y="5.8" width="7" height="2" rx=".8"/><path d="M8.5 7.8h7a2 2 0 0 1 2 2v9.7a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2V9.8a2 2 0 0 1 2-2z"/><path d="M6.5 11.8h11M6.5 17.2h11"/><circle cx="12" cy="14.5" r="1.2"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'
 };
 
 var LEGACY={
@@ -3281,7 +3407,8 @@ var DASH_TOOLS=[
   {t:'LEYES',s:'Códigos y leyes nacionales',i:'book',c:'c-teal'},
   {t:'VIOGEN',s:'Resumen VioGén y Violencia Dom.',i:'viogen',c:'c-purp'},
   {t:'VMP',s:'Protocolo VMP/VPL, clasificación e infracciones',i:'vmp',c:'c-amber',act:1,go:'vmp'},
-  {t:'PRIMEROS AUXILIOS',s:'RCP adulto con metrónomo sonoro y guía DESA',i:'hosp',c:'c-crim',act:1,go:'auxilios'}
+  {t:'PRIMEROS AUXILIOS',s:'RCP adulto con metrónomo sonoro y guía DESA',i:'hosp',c:'c-crim',act:1,go:'auxilios'},
+  {t:'VEHÍCULOS EXTRANJEROS',s:'Protocolo matriculación, aduanas y seguros',i:'globe',c:'c-teal',act:1,go:'extranjeros'}
 ];
 
 var SH={
@@ -4303,6 +4430,8 @@ function navBack(){
     }
   }else if(curView==='vmp'){
     if(typeof vmpState!=='undefined'&&vmpState.sub!=='hub'){vmpOpen('hub');return;}
+  }else if(curView==='extranjeros'){
+    if(typeof veState!=='undefined'&&veState.sub!=='hub'){veBack();return;}
   }else if(curView==='auxilios'){
     if(typeof auxState!=='undefined'&&auxState.sub!=='hub'){auxOpen('hub');return;}
   }else if(curView==='lo415'){
@@ -4333,6 +4462,7 @@ function go(v,fromBack){
   $('turnos').classList.toggle('hide',v!=='turnos');
   $('drogas').classList.toggle('hide',v!=='drogas');
   if($('vmp'))$('vmp').classList.toggle('hide',v!=='vmp');
+  if($('extranjeros'))$('extranjeros').classList.toggle('hide',v!=='extranjeros');
   if($('auxilios'))$('auxilios').classList.toggle('hide',v!=='auxilios');
   if($('penal'))$('penal').classList.toggle('hide',v!=='penal');
   if(v!=='auxilios'&&typeof rcpStopAudio==='function')rcpStopAudio();
@@ -4364,6 +4494,7 @@ function go(v,fromBack){
   if(v==='drogas')renderDrugs();
   if(v==='alcoholemia')renderAlc();
   if(v==='vmp')vmpOpen('hub');
+  if(v==='extranjeros')veOpen('hub');
   if(v==='auxilios')auxOpen('hub');
   if(v==='penal')renderPenal();
   if(v==='contraste')renderPerm();
@@ -4401,6 +4532,12 @@ function initStaticIcons(){
   if($('vmp-title'))$('vmp-title').innerHTML=svg('vmp',18)+' VMP · Patinetes Eléctricos';
   if($('btn-back-vmp'))$('btn-back-vmp').innerHTML=svg('back',15)+' Inicio';
   if($('vmp-ic-proto'))$('vmp-ic-proto').innerHTML=svg('clip',22);
+  if($('ve-title'))$('ve-title').innerHTML=svg('globe',18)+' Vehículos Extranjeros';
+  if($('btn-back-ve'))$('btn-back-ve').innerHTML=svg('back',15)+' Inicio';
+  if($('ve-ic-proto'))$('ve-ic-proto').innerHTML=svg('clip',22);
+  if($('ve-tab-asist'))$('ve-tab-asist').innerHTML=svg('bolt',14)+' Asistente Paso a Paso';
+  if($('ve-tab-guia'))$('ve-tab-guia').innerHTML=svg('cal',14)+' Residencia, Plazos y TAC';
+  if($('ve-tab-docs'))$('ve-tab-docs').innerHTML=svg('shield',14)+' Seguro, ITV y Placas Verdes';
   if($('vmp-ref-hd'))$('vmp-ref-hd').innerHTML=svg('book',15)+' Tabla comparativa VMP / VPL / EPAC / L1e-B y normativa';
   if($('aux-title'))$('aux-title').innerHTML=svg('hosp',18)+' Primeros Auxilios';
   if($('btn-back-aux'))$('btn-back-aux').innerHTML=svg('back',15)+' Inicio';
@@ -13037,6 +13174,306 @@ function penRenderHist(){
     h+='</div></div>';
     return h;
   }).join('');
+}
+
+
+/* ==================== MÓDULO VEHÍCULOS EXTRANJEROS · PROTOCOLO PARA MATRICULACIÓN ==================== */
+var veState={sub:'hub',tab:'asist',path:[{id:'q1',lbl:'1. Permiso extranjero'}],ctx:{tac:'in',plazo:30}};
+
+var VE_NODES={
+  q1:{
+    step:'Paso 1 · Comprobación previa de Circulación Internacional',
+    q:'¿El permiso de circulación extranjero está EN VIGOR (no anulado ni dado de baja en su país)?',
+    help:'Pide el permiso de circulación extranjero (Convenio Viena 1968 art. 35 / Art. 50.2 RGVeh). Revisa si lleva sello de «ANULADO POR EXPORTACIÓN», «BAJA» o si te consta que está dado de baja registral en su país de origen (ej. impuesto VED impagado en Reino Unido).',
+    opts:[
+      {t:'SÍ, permiso y matrícula extranjeros vigentes',s:'Documentación en vigor sin baja ni anulación',c:'c-green',i:'check',next:'q2',lbl:'Permiso vigente'},
+      {t:'NO, permiso anulado, exportado o dado de baja',s:'Sello de exportación, baja registral o matrícula cancelada',c:'c-crim',i:'siren',next:'r_baja',lbl:'Permiso anulado / baja'}
+    ]
+  },
+  q2:{
+    step:'Paso 2 · ¿Quién utiliza el vehículo?',
+    q:'¿El conductor / usuario habitual es RESIDENTE en España (o titular de un establecimiento aquí)?',
+    help:'<b>Regla de oro (Art. 67 Ley 38/1992):</b> Da igual quién figure como dueño del coche; lo que importa es si <b>quien lo conduce/usa reside en España</b>. Es residente si está empadronado (Art. 16 LRBRL), tiene TIE/NIE residente, lleva >183 días/año (IRPF) o ≥185 días (RGCond / denuncias previas DGT), o tiene aquí su familia/trabajo.',
+    opts:[
+      {t:'NO es residente en España',s:'Turista, visitante temporal, estudiante extranjero sin residencia',c:'c-blue',i:'car',next:'q2_nores',lbl:'No residente'},
+      {t:'SÍ es residente en España (o empresa aquí)',s:'Empadronado, TIE, >183/185 días o establecimiento en España',c:'c-amber',i:'idcard',next:'q3',lbl:'Residente en España'}
+    ]
+  },
+  q2_nores:{
+    step:'Paso 3 · Control Aduanero a No Residentes',
+    q:'¿El vehículo procede de FUERA del TAC (ej. Reino Unido, Suiza, EE.UU., Marruecos) y lleva MÁS de 6 meses en la UE?',
+    help:'Un no residente no está obligado a matricular (Art. 67 Ley 38/1992). Sin embargo, si el coche viene de <b>fuera del Territorio Aduanero de la Unión (TAC)</b>, el régimen de importación temporal aduanera (Art. 250 CAU / Regl. 2015/2446) dura máximo <b>6 meses</b> (salvo estudiantes o misión determinada).',
+    opts:[
+      {t:'Es de la UE/TAC, o lleva ≤ 6 meses (o estudiante/misión)',s:'Cumple el régimen de circulación internacional / importación temporal',c:'c-green',i:'check',next:'r_ok_nores',lbl:'≤ 6 meses / UE'},
+      {t:'Es de FUERA del TAC y supera 6 meses sin DUA',s:'Incumple plazo de ultimación de importación temporal',c:'c-crim',i:'alert',next:'r_aduana_nores',lbl:'Fuera TAC >6m sin DUA'}
+    ]
+  },
+  q3:{
+    step:'Paso 3 · Origen aduanero del vehículo (TAC vs Fuera TAC)',
+    q:'¿En qué territorio está matriculado el vehículo?',
+    help:'<b>Dentro del TAC:</b> Los 27 países de la UE (salvo Ceuta y Melilla), Mónaco e Irlanda del Norte. <i>(Nota: Canarias sí es TAC, pero no territorio IVA → requiere DUA al traerlo a Península).</i><br><b>Fuera del TAC:</b> Reino Unido (Gran Bretaña tras Brexit), Suiza, Noruega/Islandia/Liechtenstein (EEE), Andorra, San Marino, Turquía, EE.UU., Marruecos, Ucrania, Ceuta, Melilla, Gibraltar, etc.',
+    opts:[
+      {t:'Matriculado DENTRO del TAC (UE)',s:'Placas de un Estado miembro de la UE (sin control arancelario)',c:'c-blue',i:'globe',next:'q4',set:{tac:'in'},lbl:'Dentro TAC (UE)'},
+      {t:'Matriculado FUERA del TAC (3.er país / Brexit / Suiza...)',s:'Requiere comprobar además el DUA aduanero (límite 6 meses)',c:'c-gold',i:'scale',next:'q3_dua',set:{tac:'out'},lbl:'Fuera del TAC'}
+    ]
+  },
+  q3_dua:{
+    step:'Paso 4 · Comprobación Aduanera (DUA) para vehículos de fuera del TAC',
+    q:'¿Acredita DUA (Documento Único Administrativo) / levante aduanero, o lleva MENOS de 6 meses en la UE?',
+    help:'<b>Recuerda:</b> Aunque venga de fuera del TAC, el residente sigue teniendo solo <b>30 o 60 días</b> para matricularlo. Además, si han pasado <b>más de 6 meses</b> desde su entrada en la UE sin declarar el <b>DUA</b> en Aduanas (o T2 en Andorra/San Marino, A.TR en Turquía), existe infracción aduanera/contrabando.',
+    opts:[
+      {t:'SÍ acredita DUA / levante, o lleva ≤ 6 meses en la UE',s:'Sin infracción aduanera por +6 meses; pasamos a comprobar plazo de matriculación',c:'c-green',i:'check',next:'q4',lbl:'DUA OK o ≤ 6 meses'},
+      {t:'NO acredita DUA y lleva MÁS de 6 meses en la UE',s:'Infracción aduanera (Regl. UE 2015/2446) y posible contrabando (LO 12/1995)',c:'c-crim',i:'siren',next:'r_aduana_res',lbl:'Sin DUA y > 6 meses'}
+    ]
+  },
+  q4:{
+    step:'Paso · Determinar si el plazo es de 30 o 60 días (Art. 65.1.d Ley 38/1992)',
+    q:'¿Por qué motivo tiene el residente este vehículo extranjero?',
+    help:'La Ley 38/1992 fija <b>60 días</b> únicamente cuando el titular traslada su residencia a España cumpliendo los requisitos de exención del <b>Art. 66.1.n</b> (vivir fuera ≥12 meses y usar el coche allí ≥6 meses). En cualquier otro caso (compra en el extranjero, préstamo, no cumple requisitos) el plazo es de <b>30 días</b>.',
+    opts:[
+      {t:'Traslado de residencia a España junto al vehículo (60 días)',s:'Cumple Art. 66.1.n (≥12 meses residiendo fuera y ≥6 meses usando el vehículo)',c:'c-teal',i:'home',next:'q5',set:{plazo:60},lbl:'Traslado residencia (60d)'},
+      {t:'Ya era residente y compró/usa el vehículo (30 días)',s:'Adquisición posterior, préstamo o no reúne requisitos de traslado',c:'c-amber',i:'car',next:'q5',set:{plazo:30},lbl:'Uso / compra (30d)'},
+      {t:'Excepción acreditada (empresa limítrofe / alquiler UE ≤ 3 meses)',s:'Art. 66.1.f (trabajo país limítrofe), Art. 66.1.ñ (alquiler ≤3m) o uso ocasional con titular presente',c:'c-green',i:'shield',next:'r_excep',lbl:'Excepción legal'}
+    ]
+  },
+  q5:{
+    step:'Paso · Cómputo del plazo legal de matriculación',
+    q:'¿Han pasado MÁS de {PLAZO} días desde el inicio de utilización en España?',
+    help:'<b>¿Cómo se cuentan los {PLAZO} días?</b> Desde la fecha de introducción del vehículo en España (barco, transporte, frontera). Si no consta fehacientemente, se toma la <b>fecha POSTERIOR</b> entre: <b>1)</b> fecha de adquisición del vehículo (factura, contrato, permiso) y <b>2)</b> fecha desde la que es residente en España (empadronamiento, TIE o licencia de apertura).',
+    opts:[
+      {t:'NO, todavía está dentro de los {PLAZO} días',s:'Aún en plazo legal para tramitar matrícula definitiva o placas verdes',c:'c-green',i:'check',next:'r_en_plazo',lbl:'Dentro de plazo'},
+      {t:'SÍ, han pasado MÁS de {PLAZO} días',s:'Plazo de matriculación vencido · Pasar a comprobar Modelo 576 (AEAT)',c:'c-crim',i:'alert',next:'q6',lbl:'Plazo superado'}
+    ]
+  },
+  q6:{
+    step:'Paso · Comprobación Tributaria (Modelo 576 · IEDMT)',
+    q:'¿Exhibe el Modelo 576 (pago o exención del impuesto en la AEAT) o justificante bancario de pago?',
+    help:'Según la Disposición Adicional 1ª.2 de la Ley 38/1992, si el ciudadano ya liquidó el Impuesto de Matriculación (Modelo 576) o solicitó su exención en plazo, queda pendiente regularizar las placas en Tráfico. Si <b>NO</b> lo acredita, incumple también frente a Hacienda/Aduanas y procede dar el plazo de <b>5 días hábiles</b>.',
+    opts:[
+      {t:'SÍ exhibe Modelo 576 / pago o exención AEAT',s:'Obligación tributaria atendida; falta regularización administrativa en DGT',c:'c-gold',i:'clip',next:'r_solo_admin',lbl:'Sí tiene Modelo 576'},
+      {t:'NO exhibe Modelo 576 ni pago/exención AEAT',s:'Incumplimiento administrativo y tributario (DA 1ª.4 Ley 38/1992)',c:'c-crim',i:'alert',next:'q7',lbl:'Sin Modelo 576'}
+    ]
+  },
+  q7:{
+    step:'Paso Final · Comprobación en Base de Datos Policial (Plazo 5 días hábiles)',
+    q:'¿Se le había notificado YA anteriormente un Acta concediendo el plazo de 5 días hábiles?',
+    help:'La <b>Disposición Adicional 1ª.4 de la Ley 38/1992</b> establece que al constatar el incumplimiento se concederán <b>5 días hábiles</b> para regularizar (o presentar aval solidario / seguro de caución). Transcurrido ese plazo sin regularizar, procede la <b>inmovilización</b>.',
+    opts:[
+      {t:'NO, es la primera vez que se le detecta',s:'Confeccionar Acta Notificación (5 días hábiles) + informar a Aduanas + anotar en BD',c:'c-gold',i:'note',next:'r_acta5d',lbl:'1.ª detección (Acta 5d)'},
+      {t:'SÍ, ya pasaron más de 5 días hábiles desde la notificación',s:'Sigue sin matricular ni presentar aval → Denuncia + Inmovilización inmediata',c:'c-crim',i:'siren',next:'r_inmov',lbl:'+5 días sin regularizar'}
+    ]
+  },
+
+  /* ==================== RESULTADOS / DICTÁMENES DE ACTUACIÓN ==================== */
+  r_baja:{
+    res:1,cls:'delito',ico:'siren',
+    tit:'DENUNCIA ART. 1.2.5A RGVeh + INMOVILIZACIÓN / RETIRADA',
+    sub:'Permiso extranjero anulado o dado de baja en origen · NO está en Circulación Internacional.',
+    steps:[
+      '<b>1. Denuncia Tráfico:</b> <b>Art. 1.2.5A RGVeh</b> (circular careciendo de autorización administrativa válida, al estar el permiso extranjero anulado/exportado o de baja en su país — Convenio Viena 1968 Art. 35 y Art. 50.2 RGVeh).',
+      '<b>2. Comprobar Seguro (MUY IMPORTANTE):</b> Conforme al <b>Art. 3 RD 1507/2008</b>, una matrícula dada de baja en su país ha dejado de corresponder al vehículo y <b>pierde la garantía del Convenio Multilateral</b>. Si no tiene seguro español/SEFRON válido → denuncia <b>RDL 8/2004</b>.',
+      '<b>3. Comprobar ITV:</b> Si está caducada en su país de origen → denuncia <b>Art. 10.1 RGVeh</b>.',
+      '<b>4. Inmovilización / Retirada:</b> Inmovilizar o retirar el vehículo al depósito. <b>No podrá ser retirado</b> hasta que el titular aporte <b>placas temporales españolas para particulares (Placas Verdes, Art. 43 RGVeh)</b> o matrícula definitiva, más seguro en vigor.',
+      '<b>5. Aduanas (si fuera TAC &gt; 6 meses):</b> Si el coche es de fuera del TAC y no tiene DUA tras 6 meses, remitir acta/informe a Aduanas AEAT.'
+    ]
+  },
+  r_ok_nores:{
+    res:1,cls:'admin',ico:'shield',
+    tit:'SIGUE CIRCULANDO · NO OBLIGADO A MATRICULAR',
+    sub:'El conductor es no residente y el vehículo cumple el régimen de circulación internacional (Art. 67 Ley 38/1992).',
+    steps:[
+      '<b>1. Sin infracción de matriculación:</b> La simple circulación de un vehículo extranjero por un no residente no genera obligación de matricular ni hecho imponible del IEDMT.',
+      '<b>2. Comprobaciones rutinarias en calle:</b> Verifica que porta <b>permiso de circulación vigente</b>, <b>distintivo de país</b> trasero (Viena 1968 Art. 37), <b>ITV en vigor</b> en su país y <b>permiso de conducir válido</b>.',
+      '<b>3. Comprobar Seguro según origen:</b> UE/EEE/Suiza/UK/Andorra (póliza en vigor) · Marruecos/Ucrania/Turquía/etc. (<b>CIS impreso en papel obligatorio</b> con casilla E sin tachar) · Resto países (<b>SEFRON</b> del EEE).'
+    ]
+  },
+  r_aduana_nores:{
+    res:1,cls:'delito',ico:'siren',
+    tit:'INTERVENCIÓN DEL VEHÍCULO A DISPOSICIÓN DE ADUANAS (AEAT)',
+    sub:'Vehículo de fuera del TAC que supera 6 meses en la UE sin DUA ni reexportación.',
+    steps:[
+      '<b>1. Infracción Aduanera:</b> Incumplimiento del plazo máximo de <b>6 meses</b> del régimen de Importación Temporal (Art. 250 CAU y <b>Reglamento Delegado UE 2015/2446</b>).',
+      '<b>2. Contrabando (LO 12/1995):</b> Valor &lt; 150.000 € → infracción administrativa de contrabando (Art. 11); valor ≥ 150.000 € → delito de contrabando.',
+      '<b>3. Medida cautelar obligatoria (Art. 14.2 LO 12/1995):</b> <b>Intervención / aprehensión cautelar del vehículo</b>, confeccionando Acta/Informe y poniéndolo a disposición de la <b>Dependencia de Aduanas e Impuestos Especiales de la AEAT</b>.',
+      '<b>4. Comprobar además:</b> Seguro obligatorio (CIS impreso o SEFRON en vigor · RDL 8/2004) e ITV (Art. 10.1 RGVeh).'
+    ]
+  },
+  r_aduana_res:{
+    res:1,cls:'delito',ico:'siren',
+    tit:'INTERVENCIÓN PARA ADUANAS (AEAT) + DENUNCIA ART. 1.2.5A RGVeh',
+    sub:'Residente con vehículo de fuera del TAC que lleva más de 6 meses sin acreditar DUA.',
+    steps:[
+      '<b>1. Infracción Aduanera / Contrabando:</b> Infracción al <b>Reglamento Delegado (UE) 2015/2446</b> por introducir un bien fuera del TAC sin satisfacer derechos de importación ni DUA (y posible contrabando <b>LO 12/1995</b>: &lt;150.000 € infracción Art. 11; ≥150.000 € delito).',
+      '<b>2. Intervención del vehículo (Art. 14.2 LO 12/1995):</b> <b>Se interviene cautelarmente el vehículo</b> quedando a disposición de la <b>Dependencia de Aduanas e Impuestos Especiales de la AEAT</b>, remitiendo Acta/Informe completo.',
+      '<b>3. Denuncia Tráfico:</b> <b>Art. 1.2.5A RGVeh</b> por no haber matriculado el vehículo en España en el plazo legal (30 o 60 días desde su utilización por residente).',
+      '<b>4. Comprobar además:</b> Seguro obligatorio (CIS impreso o SEFRON · RDL 8/2004), ITV (Art. 10.1 RGVeh) y comprobación de bastidor.'
+    ]
+  },
+  r_excep:{
+    res:1,cls:'admin',ico:'shield',
+    tit:'EXCEPCIÓN LEGAL · SIGUE CIRCULANDO (VERIFICAR JUSTIFICANTE)',
+    sub:'Supuesto exento o autorizado temporalmente conforme a Ley 38/1992 y Código Aduanero.',
+    steps:[
+      '<b>1. Coche de empresa extranjera (Art. 66.1.f Ley 38/1992 y Regl. 2015/2446):</b> Comprobar <b>contrato de trabajo</b> y que el vehículo se usa para ir y volver a un centro de trabajo en Estado miembro limítrofe (o tarea profesional estipulada) y no con carácter permanente en España.',
+      '<b>2. Alquiler en otro Estado miembro (Art. 66.1.ñ Ley 38/1992):</b> Comprobar <b>contrato escrito de alquiler</b> por plazo ≤ 3 meses (o para volver a residencia / salir del TAC).',
+      '<b>3. Uso privado ocasional por residente (Regl. 2015/2446):</b> Solo válido a petición del titular extranjero y siempre que dicho titular <b>se halle en el TAC en ese momento</b>.',
+      '<b>4. Comprobar siempre:</b> Seguro obligatorio en vigor, ITV y permiso de circulación extranjero vigente.'
+    ]
+  },
+  r_en_plazo:{
+    res:1,cls:'admin',ico:'check',
+    tit:'DENTRO DE PLAZO ({PLAZO} DÍAS) · SIGUE CIRCULANDO',
+    sub:'Todavía no ha vencido el plazo de {PLAZO} días del Art. 65.1.d de la Ley 38/1992.',
+    steps:[
+      '<b>1. Sin denuncia por matriculación:</b> Puede continuar circulando legalmente mientras no venza el plazo de <b>{PLAZO} días</b>.',
+      '<b>2. Información al conductor:</b> Indicarle que antes de agotar los {PLAZO} días debe iniciar la matriculación definitiva en España (o solicitar <b>Placas Verdes de 60 días</b> en la DGT, Art. 43 RGVeh).',
+      '<b>3. Anotar control (recomendado):</b> Registrar fecha de comprobación en base de datos policial para verificar el cómputo si vuelve a ser controlado.',
+      '<b>4. Comprobar Seguro e ITV:</b> En vehículos importados del EEE, el plazo para asegurar en España es de 30 días desde la entrega (Art. 2.1.e RDL 8/2004). Comprobar ITV vigente.'
+    ]
+  },
+  r_solo_admin:{
+    res:1,cls:'warn',ico:'clip',
+    tit:'ACTA NOTIFICACIÓN · REGULARIZAR PLACAS EN DGT',
+    sub:'Plazo de {PLAZO} días superado, pero el obligado SÍ acredita Modelo 576 (pago o exención AEAT).',
+    steps:[
+      '<b>1. Indicación al conductor:</b> Informarle de que debe regularizar la situación administrativa del vehículo solicitando <b>placas temporales (Placas Verdes)</b> o <b>definitivas</b> en la Jefatura Provincial de Tráfico.',
+      '<b>2. Acta Notificación y Base de Datos:</b> Confeccionar <b>ACTA NOTIFICACIÓN</b> y anotar en la <b>Base de Datos policial</b> para control futuro.',
+      '<b>3. Valoración de denuncia (Oficio DGT 25/01/2012):</b> Al haberse superado el plazo de {PLAZO} días sin matricular, valorar boletín al <b>Art. 1.1 / 1.2.5A RGVeh</b> conforme a criterio de Jefatura.',
+      '<b>4. Comprobar además:</b> Seguro obligatorio en vigor (RDL 8/2004), ITV (Art. 10.1 RGVeh) y DUA si procede de fuera del TAC.'
+    ]
+  },
+  r_acta5d:{
+    res:1,cls:'warn',ico:'note',
+    tit:'ACTA NOTIFICACIÓN (5 DÍAS HÁBILES) + INFORMAR A ADUANAS',
+    sub:'Plazo de {PLAZO} días superado SIN acreditar Modelo 576 · Primera detección (DA 1ª.4 Ley 38/1992).',
+    steps:[
+      '<b>1. Acta Notificación (Plazo 5 días hábiles):</b> Confeccionar <b>ACTA NOTIFICACIÓN</b> concediendo al obligado tributario un plazo de <b>5 DÍAS HÁBILES</b> para matricular el vehículo (o presentar aval solidario / seguro de caución que garantice el IEDMT).',
+      '<b>2. Informar a Aduanas (AEAT):</b> Remitir copia del Acta/Informe a la Dependencia de Aduanas e Impuestos Especiales.',
+      '<b>3. Anotar en Base de Datos Policial (IMPRESCINDIBLE):</b> Registrar matrícula, bastidor, titular y <b>fecha de notificación efectiva</b> para que cualquier patrulla pueda comprobar si vencen los 5 días hábiles.',
+      '<b>4. Boletín DGT (Oficio DGT 25/01/2012):</b> Según criterio DGT, procede formular denuncia al <b>Art. 1.1 / 1.2.5A RGVeh</b> en cuanto se constata que venció el plazo de {PLAZO} días (el expediente sancionador se tramita aunque luego regularice en los 5 días y evite la inmovilización).',
+      '<b>5. Comprobar además:</b> Seguro en vigor, ITV y DUA (si procede de fuera del TAC).'
+    ]
+  },
+  r_inmov:{
+    res:1,cls:'delito',ico:'siren',
+    tit:'DENUNCIA ART. 1.2.5A RGVeh + INMOVILIZACIÓN INMEDIATA',
+    sub:'Han transcurrido más de 5 días hábiles desde la notificación efectiva sin regularizar (DA 1ª.4 Ley 38/1992).',
+    steps:[
+      '<b>1. Denuncia Tráfico:</b> Formular boletín al <b>Art. 1.2.5A RGVeh</b> (circular careciendo de autorización administrativa válida por no matricular en España en el plazo requerido).',
+      '<b>2. Acta de Inmovilización — Tráfico:</b> Proceder a la <b>INMOVILIZACIÓN inmediata del vehículo</b> (DA 1ª.4 Ley 38/1992 y Arts. 104–105 LTSV).',
+      '<b>3. Condición para levantar la inmovilización:</b> El vehículo permanecerá inmovilizado hasta que acredite la posesión de <b>matrícula española definitiva o temporal (Placas Verdes, Art. 43 RGVeh)</b>, o presente <b>aval solidario</b> de entidad de crédito / certificado de <b>seguro de caución</b> que garantice el pago del IEDMT.',
+      '<b>4. Remisión a Aduanas (AEAT):</b> Comunicar la inmovilización y remitir copia de las actas a la Dependencia de Aduanas e Impuestos Especiales.',
+      '<b>5. Comprobar además:</b> Seguro obligatorio (RDL 8/2004), ITV (Art. 10.1 RGVeh) y bastidor.'
+    ]
+  }
+};
+
+function veOpen(sub){
+  veState.sub=sub||'hub';
+  if($('ve-hub'))$('ve-hub').classList.toggle('hide',veState.sub!=='hub');
+  if($('ve-proto'))$('ve-proto').classList.toggle('hide',veState.sub!=='proto');
+  if($('ve-title'))$('ve-title').innerHTML=svg(veState.sub==='proto'?'clip':'globe',18)+(veState.sub==='proto'?' Protocolo para Matriculación':' Vehículos Extranjeros');
+  if($('btn-back-ve'))$('btn-back-ve').innerHTML=svg('back',15)+(veState.sub==='proto'?' Extranjeros':' Inicio');
+  if(veState.sub==='proto')veRenderProto();
+  window.scrollTo(0,0);
+}
+
+function veBack(){
+  if(veState.sub==='proto'){
+    if(veState.tab==='asist'&&veState.path.length>1){
+      veJump(veState.path.length-2);
+      return;
+    }
+    veOpen('hub');
+    return;
+  }
+  go('menu');
+}
+
+function veTab(t){
+  veState.tab=t;
+  document.querySelectorAll('#ve-tabs .tab').forEach(function(b){b.classList.toggle('on',b.dataset.vt===t);});
+  ['asist','guia','docs'].forEach(function(x){
+    if($('ve-t-'+x))$('ve-t-'+x).classList.toggle('hide',x!==t);
+  });
+  if(t==='asist')veRenderProto();
+}
+
+function veFmt(str){
+  return String(str||'').replace(/\{PLAZO\}/g,String(veState.ctx.plazo||30));
+}
+
+function veChoose(idx){
+  var cur=veState.path[veState.path.length-1];
+  var node=VE_NODES[cur.id];
+  if(!node||!node.opts||!node.opts[idx])return;
+  var opt=node.opts[idx];
+  if(opt.set){
+    Object.keys(opt.set).forEach(function(k){veState.ctx[k]=opt.set[k];});
+  }
+  veState.path.push({id:opt.next,lbl:opt.lbl,snap:JSON.parse(JSON.stringify(veState.ctx))});
+  veRenderProto();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function veJump(i){
+  veState.path=veState.path.slice(0,i+1);
+  var last=veState.path[veState.path.length-1];
+  veState.ctx=last&&last.snap?JSON.parse(JSON.stringify(last.snap)):{tac:'in',plazo:30};
+  veRenderProto();
+}
+
+function veReset(){
+  veState.path=[{id:'q1',lbl:'1. Permiso extranjero',snap:{tac:'in',plazo:30}}];
+  veState.ctx={tac:'in',plazo:30};
+  veRenderProto();
+}
+
+function veRenderProto(){
+  var tr=$('ve-trail'), st=$('ve-stage');
+  if(!tr||!st)return;
+  tr.innerHTML=veState.path.map(function(p,i){
+    var isLast=(i===veState.path.length-1);
+    return '<button type="button" class="chip" style="'+(isLast?'border-color:var(--gold);background:var(--navy);color:#fff':'')+'" onclick="veJump('+i+')">'+esc(p.lbl)+'</button>';
+  }).join('')+(veState.path.length>1?'<button type="button" class="chip" style="border-color:var(--crimson);color:#ff94a2" onclick="veReset()">'+svg('refresh',13)+' Reiniciar</button>':'');
+
+  var cur=veState.path[veState.path.length-1];
+  var node=VE_NODES[cur.id];
+  if(!node)return;
+
+  if(node.res){
+    var h='<div class="dr-res '+node.cls+'" style="margin-top:0">';
+    h+='<div class="dr-verdict"><div class="dr-vico">'+svg(node.ico,20)+'</div><div><div class="dr-vtit">'+veFmt(node.tit)+'</div><div class="dr-vsub">'+veFmt(node.sub)+'</div></div></div>';
+    h+='<div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">';
+    node.steps.forEach(function(s){
+      h+='<div style="background:rgba(15,26,45,.88);border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:13px;color:#e4ebf5;line-height:1.45">'+veFmt(s)+'</div>';
+    });
+    h+='</div>';
+    if(veState.ctx.tac==='out'&&(cur.id==='r_acta5d'||cur.id==='r_inmov'||cur.id==='r_solo_admin'||cur.id==='r_en_plazo')){
+      h+='<div class="dr-note"><b>Nota vehículo fuera del TAC:</b> Recuerda comprobar también el <b>DUA</b> aduanero (o T2 en Andorra/San Marino, A.TR en Turquía) y que el seguro sea válido en España (póliza CMG si UK/Suiza/Noruega/Andorra, <b>CIS impreso</b> si Marruecos/Ucrania/Turquía, o <b>SEFRON</b> para el resto).</div>';
+    }
+    h+='<div class="pc-nav"><button type="button" class="btn sec" onclick="veJump('+(veState.path.length-2)+')">'+svg('back',14)+' Paso anterior</button><button type="button" class="btn" onclick="veReset()">'+svg('refresh',14)+' Nueva consulta</button></div>';
+    h+='</div>';
+    st.innerHTML=h;
+    return;
+  }
+
+  var qh='<div class="pc-card">';
+  qh+='<div class="dr-lbl">'+esc(node.step)+'</div>';
+  qh+='<h3 style="margin:4px 0 8px;font-size:16.5px;color:#fff;line-height:1.35">'+veFmt(node.q)+'</h3>';
+  if(node.help){
+    qh+='<div class="pc-alert gold" style="margin:6px 0 12px">'+svg('book',16)+'<div>'+veFmt(node.help)+'</div></div>';
+  }
+  qh+='<div class="pc-opts" style="grid-template-columns:1fr;gap:8px;margin-bottom:4px">';
+  node.opts.forEach(function(o,ix){
+    qh+='<div class="pc-opt" onclick="veChoose('+ix+')"><div class="oi '+o.c+'">'+svg(o.i,18)+'</div><div><b>'+veFmt(o.t)+'</b><small>'+veFmt(o.s)+'</small></div></div>';
+  });
+  qh+='</div>';
+  if(veState.path.length>1){
+    qh+='<div class="pc-nav"><button type="button" class="btn sec" onclick="veJump('+(veState.path.length-2)+')">'+svg('back',14)+' Volver al paso anterior</button><button type="button" class="btn sec" onclick="veReset()">Reiniciar</button></div>';
+  }
+  qh+='</div>';
+  st.innerHTML=qh;
 }
 
 </script>
