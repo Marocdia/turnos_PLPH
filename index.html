@@ -1792,7 +1792,7 @@ td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
    <div class="view-hd">
     <div>
      <h2 id="vmp-title"></h2>
-     <div style="font-size:12px;color:var(--mut);margin-top:2px" id="vmp-sub">Protocolo PL Pilar de la Horadada (Mayo 2026) · RD 52/2026 · Ley 5/2025 · RD 970/2020 · RGCir · LSV · STS 944/2025</div>
+     <div style="font-size:12px;color:var(--mut);margin-top:2px" id="vmp-sub">Protocolo PL Pilar de la Horadada (Noviembre 2026 · 2ª rev.) · RD 518/2026 · RD 52/2026 · Ley 5/2025 · RGCir · RGVeh · LSV</div>
     </div>
     <button class="btn sec" onclick="vmpBack()" id="btn-back-vmp"></button>
    </div>
@@ -1866,9 +1866,11 @@ td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
        <tr><td><b>Motocicleta L3e</b><br><small>Regl. UE 168/2013</small></td><td>&gt; 45 km/h o &gt; 4.000 W</td><td>Con o sin sillín</td><td><b>SÍ:</b> Permiso A1/A2/A + Matrícula + SOA + Casco</td><td><b>SÍ</b> (Art. 384 / 379.2 / 383 CP)</td></tr>
       </table>
       <ul style="margin:0;padding-left:18px">
-       <li><b>Plazos críticos RD 52/2026 (BOE 30/01/2026):</b> VMP comercializados antes del 22/01/2024 sin certificado llevan matrícula temporal <code>Z 9999 XXX</code> y pueden circular hasta el <b>22/01/2027</b> (desde el 23/01/2027 prohibidos: Art. 1.1 RGVeh, 500 €, inmov. y depósito). Los comercializados desde el 22/01/2024 requieren certificado VMP, placa remachada (104×30 mm), inscripción DGT (<code>M 9999 XXX</code>) y seguro.</li>
+       <li><b>Novedades RD 518/2026 (en vigor desde 01/10/2026 · Protocolo Nov. 2026):</b> Edad mínima <b>15 años</b> (Art. 155.3.5A RGCir, 200 €), <b>casco homologado/certificado obligatorio</b> y abrochado (Art. 118.3.5D RGCir, 200 €), <b>elemento luminoso o reflectante</b> visible a 150 m de noche/baja visibilidad (Art. 118.3.5E RGCir, 200 €) y <b>alumbrado encendido</b> entre ocaso y salida del sol (también de día desde 2027).</li>
+       <li><b>Criterio Inmovilización (Nov. 2026 · Art. 22 BIS.1 RGVeh):</b> <b>YA NO procede inmovilizar/depositar</b> un VMP/VPL únicamente por carecer de certificado, inscripción DGT o etiqueta identificativa: el vehículo no puede circular y <b>el conductor deberá marcharse a pie</b>, anotando en el boletín la solución adoptada. <b>SÍ procede inmovilización y depósito</b> en supuestos del <b>Art. 104 LSV</b> (sin seguro SDA/SOA, alcohol/drogas/negativa, insistir en circular sin casco o vehículo fuera de norma L1e/L3e) y <b>Art. 87.5 LSV</b> (extranjero sin domicilio conocido que no abone en el acto).</li>
+       <li><b>Plazos críticos RD 52/2026 (BOE 30/01/2026):</b> VMP comercializados antes del 22/01/2024 sin certificado llevan matrícula temporal <code>Z 9999 XXX</code> y pueden circular hasta el <b>22/01/2027</b> (desde el 23/01/2027 prohibidos: Art. 1.1 RGVeh, 500 €, inmov. y depósito). Los comercializados desde el 22/01/2024 requieren certificado VMP, placa remachada lateral, inscripción DGT (<code>M 9999 XXX</code>) y seguro.</li>
        <li><b>Consulta Syspol (Protocolo PLPH):</b> Al introducir la matrícula VMP (<code>M</code> o <code>Z</code>) en Syspol, si aparece el aviso inicial <i>"matrícula no válida"</i>, <b>continuar con la consulta</b>; finalmente muestra los datos del Registro Nacional de Vehículos. Si fallase, exigir el Certificado de Inscripción y póliza físicamente.</li>
-       <li><b>Doctrina STS 944/2025 (17/11/2025) y STS 120/2022:</b> Para imputar Art. 384 CP en patinetes de altas prestaciones o trucados, es <b>imprescindible</b> describir técnicamente el vehículo en atestado/acta de categorización: potencia (W), velocidad máxima y método de constatación (banco/cinemómetro/velocímetro policial), nº de serie, sillín/pedales, indicios de manipulación y reportaje fotográfico.</li>
+       <li><b>Doctrina STS 944/2025 (17/11/2025) y Aspectos Penales:</b> En VMP/VPL auténticos la vía penal habitual son los delitos imprudentes de resultado (<b>Arts. 142 y 152 CP</b>). En patinetes de altas prestaciones o trucados (L1e/L3e), para imputar <b>Art. 384 CP</b> es imprescindible describir técnicamente el vehículo en atestado/acta de categorización (potencia, velocidad constatada, nº serie, sillín/pedales, manipulación y fotos).</li>
       </ul>
      </div>
     </div>
@@ -11701,32 +11703,35 @@ var VMP_Q_CERT=[
 ];
 
 var VMP_INFS=[
-  /* Condiciones técnicas y registro (Alta DGT abril 2026) */
-  {id:'tec_mg',g:'Condiciones técnicas (Anexo XXI RGVeh)',t:'Incumplir requisitos técnicos Anexo XXI afectando gravemente a seguridad vial (manipulación velocidad, modificación estructural)',cod:'VEH 22 B-2 5D · Art. 77.ll LSV',eur:'500 € (250 €)',resp:'Titular',inm:1},
-  {id:'tec_g',g:'Condiciones técnicas (Anexo XXI RGVeh)',t:'Incumplir requisitos técnicos Anexo XXI (sin alumbrado operativo, ruedas <8"/lisas, frenos deficientes)',cod:'VEH 22 B-2 5E · Art. 76.o LSV',eur:'200 € (100 €)',resp:'Titular',inm:1},
-  {id:'tec_l',g:'Condiciones técnicas (Anexo XXI RGVeh)',t:'Incumplir requisitos técnicos leves Anexo XXI (sin avisador acústico/timbre o sin pata de cabra)',cod:'VEH 22 B-2 5F · Art. 75.c LSV',eur:'80 € (40 €)',resp:'Titular',inm:0},
-  {id:'no_etiq',g:'Condiciones técnicas (Anexo XXI RGVeh)',t:'No exhibir etiqueta identificativa (M/Z) o placa de marcaje remachada (estando inscrito)',cod:'VEH 22 B-2 5C · Art. 75.c LSV',eur:'80 € / 100 € (50% red.)',resp:'Titular',inm:1},
-  /* Seguro obligatorio (Ley 5/2025) */
-  {id:'sinseg',g:'Seguro Obligatorio (Ley 5/2025 · RDL 8/2004)',t:'Circular sin Seguro Obligatorio (se ajusta automáticamente a SDA 300 € si VPL, SOA 800 € si VMP >25 kg o SOA 1.000 € si L1e/L3e)',cod:'SDA 1 5A / SOA 2.1.5N / SOA 2.1.5F',eur:'300 € / 800 € / 1.000 €',resp:'Titular',inm:1,dynSeg:1},
-  /* Normas de circulación (RGCir RD 1428/2003 y LSV) */
-  {id:'acera',g:'Normas de circulación (RGCir · LSV)',t:'Circular por acera o zona peatonal con VMP',cod:'CIR 121.1.5A · Art. 121.5 RGCir / Art. 25.5 LSV',eur:'200 € (100 €)',resp:'Conductor',inm:0},
-  {id:'inter',g:'Normas de circulación (RGCir · LSV)',t:'Circular por travesía, vía interurbana, autopista, autovía o túnel urbano',cod:'CIR 38.4 · Art. 38.4 RGCir / Art. 76.x LSV',eur:'200 € (100 €)',resp:'Conductor',inm:0},
-  {id:'sema',g:'Normas de circulación (RGCir · LSV)',t:'No respetar luz roja no intermitente de un semáforo',cod:'CIR 143.1B.5A · Art. 146 RGCir / Art. 76.k LSV',eur:'200 € (100 €)',resp:'Conductor',inm:0},
-  {id:'dirp',g:'Normas de circulación (RGCir · LSV)',t:'No obedecer señal R-101 de entrada prohibida (dirección prohibida)',cod:'CIR 145.2B.5B · RGCir',eur:'80 € (40 €)',resp:'Conductor',inm:0},
-  {id:'temer',g:'Normas de circulación (RGCir · LSV)',t:'Conducir de forma temeraria (argumentar conducta y peligro concreto)',cod:'CIR 3.1.5A · Art. 3.1 RGCir / Art. 77.e LSV',eur:'500 € (250 €)',resp:'Conductor',inm:0},
-  {id:'negli',g:'Normas de circulación (RGCir · LSV)',t:'Conducir de forma negligente (zig-zag, sin manos, caballito · argumentar)',cod:'CIR 3.1.5D · Art. 3.1 RGCir / Art. 76.m LSV',eur:'200 € (100 €)',resp:'Conductor',inm:0},
-  {id:'dos',g:'Normas de circulación (RGCir · LSV)',t:'Circular dos o más personas en un VMP (unipersonal)',cod:'CIR 9.1.5E · Art. 9.1 RGCir',eur:'100 € (50 €)',resp:'Conductor',inm:0},
-  {id:'luz',g:'Normas de circulación (RGCir · LSV)',t:'Circular de noche o baja visibilidad sin alumbrado ni prendas reflectantes',cod:'CIR 3.1.5C · Art. 3.1 RGCir',eur:'200 € (100 €)',resp:'Conductor',inm:0},
-  {id:'estac',g:'Normas de circulación (RGCir · LSV)',t:'Parada o estacionamiento antirreglamentario (obstaculizando acera/paso)',cod:'Arts. 90 y ss. RGCir / Ordenanza',eur:'80 € – 200 € (50% red.)',resp:'Conductor/Titular',inm:0},
-  /* Dispositivos, casco y edad */
-  {id:'movil',g:'Dispositivos, casco y edad',t:'Uso manual de teléfono móvil durante la conducción',cod:'CIR 18.2 (opc. 12.2.5B) · Art. 76.g LSV',eur:'200 € (100 €)',resp:'Conductor',inm:0},
-  {id:'auri',g:'Dispositivos, casco y edad',t:'Uso de cascos o auriculares conectados a reproductores de sonido',cod:'CIR 18.2 (opc. 12.2.5A) · Art. 76.f LSV',eur:'200 € (100 €)',resp:'Conductor',inm:0},
-  {id:'casco',g:'Dispositivos, casco y edad',t:'Circular sin casco de protección (obligatorio L1e/L3e Art. 118.1 RGCir; en VMP según Art. 47 LSV / Ordenanza)',cod:'CIR 118.1.5A (L1e/L3e: 200€ + 4 pts) / Art. 47 LSV',eur:'200 € (100 €)',resp:'Conductor',inm:1},
-  {id:'menor16',g:'Dispositivos, casco y edad',t:'Conductor menor de 16 años (Protocolo PLPH: edad mínima 16 años · avisar padres/tutores + Art. 82.b LSV)',cod:'Protocolo PLPH / Art. 82.b LSV',eur:'Resp. solidaria padres/tutores',resp:'Padres/Tutores',inm:1},
+  /* Condiciones técnicas y registro (Alta DGT abril 2026 · Protocolo Nov 2026) */
+  {id:'tec_mg',g:'Condiciones técnicas (Anexo XXI RGVeh)',t:'Incumplir requisitos técnicos Anexo XXI afectando gravemente a seguridad vial (manipulación velocidad, modificación estructural)',cod:'Art. 22.B-2.5D RGVeh · Art. 77.ll LSV',eur:'500 € (250 €)',resp:'Titular',inm:1},
+  {id:'tec_g',g:'Condiciones técnicas (Anexo XXI RGVeh)',t:'Incumplir requisitos técnicos Anexo XXI (sin alumbrado operativo, ruedas <8"/lisas, frenos deficientes)',cod:'Art. 22.B-2.5E RGVeh · Art. 76.o LSV',eur:'200 € (100 €)',resp:'Titular',inm:0},
+  {id:'tec_l',g:'Condiciones técnicas (Anexo XXI RGVeh)',t:'Incumplir requisitos técnicos leves Anexo XXI (sin avisador acústico/timbre o sin pata de cabra)',cod:'Art. 22.B-2.5F RGVeh · Art. 75.c LSV',eur:'80 € (40 €)',resp:'Titular',inm:0},
+  {id:'no_etiq',g:'Condiciones técnicas (Anexo XXI RGVeh)',t:'No disponer y exhibir etiqueta identificativa (M/Z) o placa de marcaje de fabricante (NO inmovilizar: marchar a pie y anotar en boletín)',cod:'Art. 22.B-2.5C RGVeh · Art. 75.c LSV',eur:'100 € (50 €) · DGT 80 €',resp:'Titular',inm:0,pie:1},
+  /* Seguro obligatorio (Ley 5/2025 · RDL 8/2004) */
+  {id:'sinseg',g:'Seguro Obligatorio (Ley 5/2025 · RDL 8/2004)',t:'Circular sin Seguro Obligatorio (se ajusta automáticamente a SDA 300 € si VPL, SOA 800 € si VMP >25 kg o SOA 1.000 € si L1e/L3e)',cod:'Art. -.1.5A SDA / Art. 2.1.5N SOA',eur:'300 € / 800 € / 1.000 €',resp:'Titular',inm:1,dynSeg:1},
+  {id:'sinseg_prop',g:'Seguro Obligatorio (Ley 5/2025 · RDL 8/2004)',t:'Incumplir el propietario la obligación de suscribir y mantener en vigor seguro RC (SDA 200 € si VPL · SOA 610 € si VMP >25 kg)',cod:'Art. -.1.5B SDA / Art. 2.1.5O SOA',eur:'200 € / 610 € (50% red.)',resp:'Titular',inm:1,dynSegProp:1},
+  /* Normas de circulación (RGCir RD 1428/2003 mod. RD 518/2026 y LSV) */
+  {id:'acera',g:'Normas de circulación (RGCir · RD 518/2026)',t:'Circular por acera o zona peatonal con un VMP',cod:'Art. 121.1.5A RGCir (Grave)',eur:'200 € (100 €)',resp:'Conductor',inm:0},
+  {id:'inter',g:'Normas de circulación (RGCir · RD 518/2026)',t:'Circular por travesía, vía interurbana, autopista, autovía o túnel urbano',cod:'Art. 38.4 RGCir / Art. 76.x LSV (Grave)',eur:'200 € (100 €)',resp:'Conductor',inm:0},
+  {id:'sema',g:'Normas de circulación (RGCir · RD 518/2026)',t:'No respetar la luz roja no intermitente de un semáforo',cod:'Art. 143.1B.5A RGCir (Grave)',eur:'200 € (100 €)',resp:'Conductor',inm:0},
+  {id:'dirp',g:'Normas de circulación (RGCir · RD 518/2026)',t:'No obedecer señal R-101 de entrada prohibida (dirección prohibida)',cod:'Art. 145.2B.5B RGCir (Leve)',eur:'80 € (40 €)',resp:'Conductor',inm:0},
+  {id:'temer',g:'Normas de circulación (RGCir · RD 518/2026)',t:'Conducir de forma temeraria (argumentar y detallar en boletín)',cod:'Art. 3.1.5A RGCir (Muy Grave)',eur:'500 € (250 €)',resp:'Conductor',inm:0},
+  {id:'negli',g:'Normas de circulación (RGCir · RD 518/2026)',t:'Conducir de forma negligente (zig-zag, sin manos, caballito, derrapar · argumentar)',cod:'Art. 3.1.5D RGCir (Grave)',eur:'200 € (100 €)',resp:'Conductor',inm:0},
+  {id:'dos',g:'Normas de circulación (RGCir · RD 518/2026)',t:'Circular dos o más personas en un VMP',cod:'Art. 9.1 RGCir (opc. 9.1.5E · Grave)',eur:'100 € (50 €)',resp:'Conductor',inm:0},
+  {id:'luz',g:'Normas de circulación (RGCir · RD 518/2026)',t:'Circular con VMP sin llevar encendido el alumbrado entre la puesta y salida del sol',cod:'Art. 155.3.5A RGCir (Grave)',eur:'200 € (100 €)',resp:'Conductor',inm:0},
+  {id:'refl',g:'Normas de circulación (RGCir · RD 518/2026)',t:'Conducir VMP entre ocaso y salida del sol (o baja visibilidad) sin elemento luminoso o reflectante visible a 150 m',cod:'Art. 118.3.5E RGCir (Grave)',eur:'200 € (100 €)',resp:'Conductor',inm:0},
+  {id:'estac',g:'Normas de circulación (RGCir · RD 518/2026)',t:'Parada o estacionamiento antirreglamentario (obstaculizando acera/paso)',cod:'Arts. 90 y ss. RGCir / Ordenanza',eur:'80 € – 200 € (50% red.)',resp:'Conductor/Titular',inm:0},
+  /* Dispositivos, casco y edad (RD 518/2026) */
+  {id:'movil',g:'Dispositivos, casco y edad (RD 518/2026)',t:'Uso manual de teléfono móvil durante la conducción',cod:'Art. 18.2 RGCir (opc. 12.2.5B · Grave)',eur:'200 € (100 €)',resp:'Conductor',inm:0},
+  {id:'auri',g:'Dispositivos, casco y edad (RD 518/2026)',t:'Conducir utilizando cascos de audio, auriculares o instrumentos similares',cod:'Art. 18.2.5C RGCir (Grave)',eur:'200 € (100 €)',resp:'Conductor',inm:0},
+  {id:'casco',g:'Dispositivos, casco y edad (RD 518/2026)',t:'Conducir VMP sin utilizar adecuadamente abrochado casco homologado o certificado (inmovilizar solo SI pretende seguir circulando sin casco; anotar solución)',cod:'Art. 118.3.5D RGCir (Grave · L1e/L3e: 118.1 + 4 pts)',eur:'200 € (100 €)',resp:'Conductor',inm:0,cascoCond:1},
+  {id:'menor15',g:'Dispositivos, casco y edad (RD 518/2026)',t:'Conducir un VMP siendo menor de 15 años (avisar a padres/tutores legales; anotar en boletín la solución adoptada)',cod:'Art. 155.3.5A RGCir (Grave) · Art. 82.b LSV',eur:'200 € (100 €)',resp:'Padres/Tutores',inm:0,menor:1},
+  {id:'extranj',g:'Dispositivos, casco y edad (RD 518/2026)',t:'Conductor extranjero sin domicilio conocido en España que NO abona la multa en el acto (Art. 87.5 LSV)',cod:'Art. 87.5 LSV',eur:'Depósito / Inmovilización hasta pago',resp:'Conductor',inm:1},
   /* Alcohol y Drogas */
-  {id:'alc',g:'Alcohol y Drogas (RGCir · LSV · CP)',t:'Alcoholemia positiva (≥0,25 mg/L general · >0,00 mg/L menores Art. 14.1 LSV)',cod:'CIR 20.1.5A / LSV 14.1.5B (Art. 379.2 CP si L1e/L3e >0,60)',eur:'500 € / 1.000 € (reinc. o doble)',resp:'Conductor',inm:1,penalIfMotor:1},
-  {id:'drog',g:'Alcohol y Drogas (RGCir · LSV · CP)',t:'Presencia de drogas en el organismo',cod:'LSV 14.1.5A (Art. 379.2 CP si L1e/L3e con influencia)',eur:'1.000 € (500 €)',resp:'Conductor',inm:1,penalIfMotor:1},
-  {id:'neg',g:'Alcohol y Drogas (RGCir · LSV · CP)',t:'Negativa a someterse a pruebas de alcohol o drogas',cod:'CIR 21.1.5F / LSV 14.2.5A (Art. 383 CP si L1e/L3e)',eur:'1.000 € (500 €)',resp:'Conductor',inm:1,penalIfMotor:1}
+  {id:'alc',g:'Alcohol y Drogas (RGCir · LSV · CP)',t:'Tasa de alcohol positiva (≥0,25 mg/L general · >0,00 mg/L menores Art. 14.1 LSV)',cod:'Art. 20.1.5A RGCir / Art. 14.1.5B LSV (Art. 379.2 CP si L1e/L3e >0,60)',eur:'500 € / 1.000 € (reinc. o doble)',resp:'Conductor',inm:1,penalIfMotor:1},
+  {id:'drog',g:'Alcohol y Drogas (RGCir · LSV · CP)',t:'Presencia de drogas en el organismo',cod:'Art. 14.1.5A LSV (Art. 379.2 CP si L1e/L3e con influencia)',eur:'1.000 € (500 €)',resp:'Conductor',inm:1,penalIfMotor:1},
+  {id:'neg',g:'Alcohol y Drogas (RGCir · LSV · CP)',t:'Negativa a someterse a pruebas de alcohol o drogas',cod:'Art. 21.1.5F RGCir / Art. 14.2.5A LSV (Art. 383 CP si L1e/L3e)',eur:'1.000 € (500 €)',resp:'Conductor',inm:1,penalIfMotor:1}
 ];
 
 function vmpOpen(sub){
@@ -11734,7 +11739,7 @@ function vmpOpen(sub){
   $('vmp-hub').classList.toggle('hide',sub!=='hub');
   $('vmp-proto').classList.toggle('hide',sub!=='proto');
   if($('btn-back-vmp'))$('btn-back-vmp').innerHTML=svg('back',15)+(sub==='hub'?' Inicio':' Volver');
-  if($('vmp-sub'))$('vmp-sub').textContent=(sub==='proto'?'Protocolo de Actuación · Clasificación técnica, Syspol, infracciones y medidas cautelares':'Protocolo PL Pilar de la Horadada (Mayo 2026) · RD 52/2026 · Ley 5/2025 · RD 970/2020 · RGCir · LSV · STS 944/2025');
+  if($('vmp-sub'))$('vmp-sub').textContent=(sub==='proto'?'Protocolo Noviembre 2026 (2ª rev.) · RD 518/2026 · RD 52/2026 · Ley 5/2025 · Art. 22 BIS.1 RGVeh':'Protocolo PL Pilar de la Horadada (Noviembre 2026 · 2ª rev.) · RD 518/2026 · RD 52/2026 · Ley 5/2025 · RGCir · RGVeh · LSV');
   if(sub==='proto')renderVmpProto();
   window.scrollTo(0,0);
 }
@@ -11803,15 +11808,15 @@ function vmpClassify(){
     return {
       code:'VMP_SOA',isMotor:0,cls:'warn',ico:'alert',
       tit:'VMP > 25 kg y > 14 km/h (Seguro SOA 800 € · Art. 1 bis Ley 5/2025)',
-      sub:'Es un VMP a efectos de tráfico (vía administrativa · 0 puntos), pero por superar <b>25 kg y 14 km/h</b> NO entra en la categoría VPL: la <b>Ley 5/2025 (Art. 1 bis)</b> lo equipara a vehículo a motor a efectos de seguro obligatorio (<b>SOA 2.1.5N: 800 €</b> si circula sin seguro). Requiere inscripción DGT, etiqueta y certificado.'
+      sub:'Es un VMP a efectos de tráfico (vía administrativa · 0 puntos), pero por superar <b>25 kg y 14 km/h</b> NO entra en la categoría VPL: la <b>Ley 5/2025 (Art. 1 bis)</b> lo equipara a vehículo a motor a efectos de seguro obligatorio (<b>SOA 2.1.5N: 800 €</b> + inmovilización/depósito si circula sin seguro). Requiere inscripción DGT, etiqueta y certificado.'
     };
   }
   /* 7. VMP / VPL estándar */
-  var extra=(s.cert==='no_cert')?' <b>Sin certificado VMP (≥22/01/2024):</b> infracción VEH 22 B-2 5A (200 €) + inmovilización/depósito.':(s.cert==='no_reg'?' <b>Sin inscripción/etiqueta DGT:</b> infracción VEH 22 B-2 5B/5C (100 €) + inmovilización/depósito (Protocolo PLPH).':(s.cert==='z27'?' Régimen transitorio (matrícula <code>Z</code>): válido solo hasta el <b>22/01/2027</b>.':' Documentación y marcaje conforme a RD 52/2026.'));
+  var extra=(s.cert==='no_cert')?' <b>Sin certificado VMP (≥22/01/2024):</b> denuncia Art. 22.B-2.5A RGVeh (200 €). <b>NO inmovilizar</b> por falta de certificado (Art. 22 BIS.1 RGVeh): el conductor se marcha a pie y se anota en boletín.':(s.cert==='no_reg'?' <b>Sin inscripción/etiqueta DGT:</b> denuncia Art. 22.B-2.5B/5C RGVeh (100 €). <b>NO inmovilizar</b> por falta de registro/etiqueta (Art. 22 BIS.1 RGVeh): el conductor se marcha a pie y se anota en boletín.':(s.cert==='z27'?' Régimen transitorio (matrícula <code>Z</code>): válido solo hasta el <b>22/01/2027</b>.':' Documentación y marcaje conforme a RD 52/2026.'));
   return {
     code:'VPL',isMotor:0,cls:(s.cert==='ok'||s.cert==='z27'?'admin':'warn'),ico:(s.cert==='ok'||s.cert==='z27'?'check':'alert'),
     tit:'VEHÍCULO DE MOVILIDAD PERSONAL / VPL (RD 52/2026 · Ley 5/2025)',
-    sub:'Cumple requisitos de VMP y de <b>Vehículo Personal Ligero (VPL)</b>. Vía <b>exclusivamente administrativa</b> y <b>0 puntos</b> (Art. 65.3 LSV). Obligatorio seguro VPL (<b>SDA 1 5A: 300 €</b>), inscripción DGT y etiqueta <code>M</code>/<code>Z</code>.'+extra
+    sub:'Cumple requisitos de VMP y de <b>Vehículo Personal Ligero (VPL)</b>. Vía <b>exclusivamente administrativa</b> y <b>0 puntos</b> (Art. 65.3 LSV). Obligatorio seguro VPL (<b>Art. -.1.5A SDA: 300 €</b> + inmovilización), inscripción DGT, etiqueta <code>M</code>/<code>Z</code>, casco y edad ≥15 años.'+extra
   };
 }
 
@@ -11830,16 +11835,16 @@ function renderVmpProto(){
   var diag=vmpClassify();
   $('vmp-diag').innerHTML='<div class="dr-res '+diag.cls+'" style="margin-top:12px"><div class="dr-verdict" style="margin-bottom:0"><div class="dr-vico">'+svg(diag.ico,20)+'</div><div><div class="dr-vtit">'+diag.tit+'</div><div class="dr-vsub">'+diag.sub+'</div></div></div></div>';
 
-  /* Paso 2: Procedimiento operativo adaptado */
+  /* Paso 2: Procedimiento operativo adaptado (Protocolo Noviembre 2026) */
   var stepsHtml='<ol style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px">';
-  stepsHtml+='<li><b>Alto y seguridad:</b> Detener el vehículo en lugar seguro e identificar al conductor. Comprobar edad (<b>mínimo 16 años</b> según Protocolo PLPH; si es menor de 16, avisar a padres/tutores legales para hacerse cargo).</li>';
+  stepsHtml+='<li><b>Alto y seguridad:</b> Detener el vehículo en lugar seguro e identificar al conductor. Comprobar edad (<b>mínimo 15 años</b> según RD 518/2026 y Protocolo Nov. 2026; si es menor de 15, avisar a padres/tutores legales para personarse y hacerse cargo del menor y del vehículo).</li>';
   if(diag.isMotor){
     stepsHtml+='<li><b>Comprobación de permiso y vía penal (STS 944/2025):</b> Verificar si posee permiso habilitante (AM/B o A1/A2/A). Si carece de permiso, instruir diligencias por presunto delito <b>Art. 384 CP</b> y redactar <b>Acta de Categorización Técnica</b> (marca, modelo, nº serie, potencia W, velocidad constatada y método, sillín/pedales, indicios de trucaje y reportaje fotográfico).</li>';
-    stepsHtml+='<li><b>Inmovilización y depósito obligatorio:</b> Proceder a inmovilización y depósito en dependencias policiales (<b>Arts. 104.1.a/e y 105.1.c LSV</b>) con acta de inmovilización (dejar copia en el vehículo).</li>';
+    stepsHtml+='<li><b>Inmovilización y depósito obligatorio:</b> Proceder a inmovilización y depósito en dependencias policiales (<b>Arts. 104 y 105 LSV</b>) con acta de inmovilización.</li>';
   }else if(diag.code==='VPL'||diag.code==='VMP_SOA'){
     stepsHtml+='<li><b>Consulta en Syspol (Registro DGT):</b> Si porta etiqueta identificativa (<code>M 9999 XXX</code> o transitoria <code>Z 9999 XXX</code>), consultar en Syspol. <i>Nota PLPH: si da error inicial "matrícula no válida", continuar la consulta hasta que cargue los datos; si falla la red, exigir Certificado de Inscripción y póliza físicamente.</i></li>';
-    stepsHtml+='<li><b>Si carece de matrícula/documentación:</b> Recoger en carta Syspol fabricante, marca, modelo, potencia, nº de bastidor/serie, año de fabricación y fotografías.</li>';
-    stepsHtml+='<li><b>Entrega tras inmovilización:</b> Si se inmoviliza por falta de registro/certificado/seguro, dejar copia del acta en el vehículo en dependencias; solo se entregará al titular cuando aporte <b>Certificado de Inscripción DGT + Etiqueta identificativa + Seguro en vigor</b>.</li>';
+    stepsHtml+='<li><b>Si carece de matrícula/documentación:</b> Recoger en carta Syspol fabricante, marca, modelo, potencia, nº de bastidor/serie, año de fabricación y fotografías, denunciando todas las infracciones observadas.</li>';
+    stepsHtml+='<li><b>Criterio Inmovilización (Nov. 2026 · Art. 22 BIS.1 RGVeh):</b> <b>NO inmovilizar/depositar</b> por carecer únicamente de certificado, registro DGT o etiqueta: el conductor deberá marcharse a pie sin utilizar el vehículo y se hará constar en el boletín la solución adoptada. <b>SÍ inmovilizar y depositar</b> en los casos del <b>Art. 104 LSV</b> (sin seguro SDA/SOA, alcohol/drogas/negativa, o si pretende seguir circulando sin casco) y <b>Art. 87.5 LSV</b> (extranjero sin domicilio conocido que no pague en el acto).</li>';
   }else{
     stepsHtml+='<li><b>Comprobación de normas de circulación:</b> Verificar cumplimiento de las normas del RGCir aplicables a bicicletas/juguetes.</li>';
   }
@@ -11865,7 +11870,7 @@ function renderVmpProto(){
 function renderVmpResult(){
   var diag=vmpClassify();
   var list=[];
-  var needInm=false, needPenal=false;
+  var needInm=false, needPenal=false, needPie=false, cascoCond=false;
 
   /* Infracciones técnicas / documentales inferidas automáticamente del Paso 1 */
   if(diag.isMotor){
@@ -11875,38 +11880,50 @@ function renderVmpResult(){
     list.push({t:'Conducir sin permiso habilitante (AM/B o A1/A2/A) — Valorar delito Art. 384 CP (STS 944/2025)',cod:'Art. 384 CP (si nunca obtenido) / CON 1.1.5A',eur:'Vía penal o 500 € (250 €)',resp:'Conductor',penal:1});
   }else if(diag.code==='VPL'||diag.code==='VMP_SOA'){
     if(vmpState.cert==='no_cert'){
-      needInm=true;
-      list.push({t:'No disponer el VMP del Certificado de Circulación (comercializado ≥22/01/2024)',cod:'VEH 22 B-2 5A · Art. 76.o LSV',eur:'200 € (100 €)',resp:'Conductor/Titular',penal:0});
+      needPie=true;
+      list.push({t:'No disponer el VMP del Certificado de Circulación (comercializado ≥22/01/2024) — No inmovilizar: marchar a pie',cod:'Art. 22.B-2.5A RGVeh · Art. 76.o LSV',eur:'200 € (100 €)',resp:'Conductor/Titular',penal:0});
     }else if(vmpState.cert==='no_reg'){
-      needInm=true;
-      list.push({t:'No inscribir el VMP en el Registro Nacional de Vehículos (DGT)',cod:'VEH 22 B-2 5B · Art. 75.c LSV',eur:'100 € (50 €)',resp:'Titular/Conductor',penal:0});
+      needPie=true;
+      list.push({t:'No inscribir el VMP en el Registro Nacional de Vehículos (DGT) — No inmovilizar: marchar a pie',cod:'Art. 22.B-2.5B RGVeh · Art. 75.c LSV',eur:'100 € (50 €)',resp:'Titular/Conductor',penal:0});
     }
   }
 
   VMP_INFS.forEach(function(it){
     if(!vmpState.chks[it.id])return;
     if(it.inm)needInm=true;
+    if(it.pie)needPie=true;
+    if(it.cascoCond)cascoCond=true;
     var cod=it.cod, eur=it.eur, txt=it.t;
     if(it.dynSeg){
       if(diag.isMotor){cod='SOA 2.1.5F · Arts. 2 y 3 RDL 8/2004';eur='1.000 € (500 €)';txt='Circular sin Seguro Obligatorio de Automóviles (Ciclomotor/Moto L1e/L3e)';}
-      else if(diag.code==='VMP_SOA'){cod='SOA 2.1.5N · Art. 1 bis RDL 8/2004 (Ley 5/2025)';eur='800 € (400 €)';txt='Circular sin Seguro Obligatorio en VMP >25 kg (>14 km/h, no VPL)';}
-      else{cod='SDA 1 5A · DA 1ª Ley 5/2025';eur='300 € (150 €)';txt='Circular con Vehículo Personal Ligero (VPL) sin Seguro Obligatorio RC';}
+      else if(diag.code==='VMP_SOA'){cod='Art. 2.1.5N SOA · Art. 1 bis RDL 8/2004 (Ley 5/2025)';eur='800 € (400 €)';txt='Circular sin Seguro Obligatorio en VMP >25 kg (>14 km/h, no VPL)';}
+      else{cod='Art. -.1.5A SDA · DA 1ª Ley 5/2025';eur='300 € (150 €)';txt='Circular con Vehículo Personal Ligero (VPL) sin Seguro Obligatorio RC';}
+    }else if(it.dynSegProp){
+      if(diag.code==='VMP_SOA'){cod='Art. 2.1.5O SOA · Art. 1 bis RDL 8/2004 (Ley 5/2025)';eur='610 € (305 €)';txt='Incumplir propietario obligación de suscribir seguro en VMP >25 kg (>14 km/h, no VPL)';}
+      else{cod='Art. -.1.5B SDA · DA 1ª Ley 5/2025';eur='200 € (100 €)';txt='Incumplir propietario de VPL la obligación de suscribir y mantener seguro RC';}
     }
     var isP=(diag.isMotor&&it.penalIfMotor)?1:0;
     if(isP)needPenal=true;
     list.push({t:txt,cod:cod,eur:eur,resp:it.resp||'Conductor',penal:isP});
   });
 
+  var medTxt='No requiere inmovilización obligatoria', medCol='#6de0a8';
+  if(needInm){
+    medTxt='PROCEDE INMOVILIZACIÓN Y DEPÓSITO (Art. 104 / 87.5 LSV)';medCol='#ff8694';
+  }else if(needPie||cascoCond){
+    medTxt='NO INMOVILIZAR · Marcharse a pie (anotar solución en boletín)'+(cascoCond?' · Inmovilizar solo si insiste en circular sin casco':'');medCol='var(--gold2)';
+  }
+
   var h='<div class="pc-card" style="border-top-color:'+(needPenal?'#e64558':'var(--gold)')+'">';
   h+='<div class="bar" style="margin-bottom:8px"><div class="card-hd" style="margin:0">'+svg('clip',16)+' Paso 4 · Resultado de la actuación policial</div><button type="button" class="btn sec" style="padding:5px 10px;font-size:12px" onclick="vmpCopySummary()">'+svg('copy',13)+' Copiar resumen</button></div>';
 
   h+='<div class="pc-summary-grid" style="margin-bottom:10px">';
   h+='<div class="pc-sbox"><small>Categoría determinada</small><b style="color:'+(diag.isMotor?'#ff8694':'var(--gold2)')+'">'+esc(diag.tit)+'</b></div>';
-  h+='<div class="pc-sbox"><small>Medida cautelar (Arts. 104–105 LSV)</small><b style="color:'+(needInm?'#ff8694':'#6de0a8')+'">'+(needInm?'PROCEDE INMOVILIZACIÓN Y DEPÓSITO':'No requiere inmovilización obligatoria')+'</b></div>';
+  h+='<div class="pc-sbox"><small>Medida cautelar (Protocolo Nov. 2026)</small><b style="color:'+medCol+'">'+medTxt+'</b></div>';
   h+='</div>';
 
   if(!list.length){
-    h+='<div style="font-size:13px;color:var(--mut);padding:6px 0">Sin infracciones detectadas. Si el vehículo está inscrito, con seguro en vigor y el conductor es ≥16 años, puede continuar la marcha.</div>';
+    h+='<div style="font-size:13px;color:var(--mut);padding:6px 0">Sin infracciones detectadas. Si el vehículo está inscrito, con seguro en vigor, casco abrochado y el conductor es ≥15 años, puede continuar la marcha.</div>';
   }else{
     h+='<div class="dr-lbl" style="margin-top:6px">Infracciones / Diligencias resultantes ('+list.length+') · '+(diag.isMotor?'Con detracción de puntos / Vía penal':'Sin detracción de puntos (Art. 65.3 LSV)')+'</div>';
     h+='<div style="display:flex;flex-direction:column;gap:6px">'+list.map(function(x,i){
@@ -11914,8 +11931,8 @@ function renderVmpResult(){
     }).join('')+'</div>';
   }
 
-  if(vmpState.chks.menor16){
-    h+='<div class="dr-note"><b>Menor de edad (Protocolo PLPH · Art. 82.b LSV):</b> Edad mínima 16 años. Avisar a padres/tutores legales para personarse y hacerse cargo del menor y del vehículo. Los padres/tutores responden solidariamente de la multa. Tasa de alcohol para menores: <b>0,00 mg/L</b>.</div>';
+  if(vmpState.chks.menor15){
+    h+='<div class="dr-note"><b>Menor de 15 años (Art. 155.3.5A RGCir · Protocolo Nov. 2026):</b> Avisar a padres/tutores legales para personarse y hacerse cargo del menor y del vehículo, entregándoles las denuncias. Si no se inmoviliza el VMP/VPL, anotar en el boletín la solución adoptada. Tasa de alcohol para menores: <b>0,00 mg/L</b>.</div>';
   }
   h+='</div>';
   $('vmp-res-wrap').innerHTML=h;
@@ -11923,13 +11940,13 @@ function renderVmpResult(){
 
 function vmpCopySummary(){
   var diag=vmpClassify();
-  var lines=['[PROTOCOLO ACTUACIÓN VMP / VPL · PL PILAR DE LA HORADADA]','Categoría: '+diag.tit];
+  var lines=['[PROTOCOLO ACTUACIÓN VMP / VPL · PL PILAR DE LA HORADADA · NOV. 2026]','Categoría: '+diag.tit];
   if(diag.isMotor){
     lines.push('- VEH 1.1 (500 €) · Sin autorización administrativa / no homologable');
     lines.push('- Valorar Art. 384 CP (STS 944/2025) + Acta de Categorización Técnica');
   }else if(diag.code==='VPL'||diag.code==='VMP_SOA'){
-    if(vmpState.cert==='no_cert')lines.push('- VEH 22 B-2 5A (200 €) · Sin Certificado de Circulación VMP');
-    if(vmpState.cert==='no_reg')lines.push('- VEH 22 B-2 5B (100 €) · No inscrito en Registro Nacional de Vehículos');
+    if(vmpState.cert==='no_cert')lines.push('- Art. 22.B-2.5A RGVeh (200 €) · Sin Certificado de Circulación VMP (marchar a pie, anotar solución)');
+    if(vmpState.cert==='no_reg')lines.push('- Art. 22.B-2.5B RGVeh (100 €) · No inscrito en Registro Nacional de Vehículos (marchar a pie, anotar solución)');
   }
   VMP_INFS.forEach(function(it){
     if(vmpState.chks[it.id])lines.push('- '+it.t+' ('+it.cod+' · '+it.eur+')');
@@ -11939,7 +11956,6 @@ function vmpCopySummary(){
     navigator.clipboard.writeText(txt).then(function(){banner('Resumen VMP copiado al portapapeles.','')}).catch(function(){prompt('Copia el resumen:',txt)});
   }else{prompt('Copia el resumen:',txt);}
 }
-
 
 /* ==================== MÓDULO PRIMEROS AUXILIOS · RCP + METRÓNOMO SONORO ==================== */
 var auxState={sub:'hub'};
