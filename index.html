@@ -1646,7 +1646,7 @@ td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
      <div class="dtile act" style="padding:16px 14px" onclick="veOpen('proto')">
       <div class="ib c-teal" style="width:46px;height:46px" id="ve-ic-proto"></div>
       <div class="txt">
-       <div class="tt"><span>PROTOCOLO PARA MATRICULACIÓN</span></div>
+       <div class="tt"><span>MATRICULACIONES Y MATERIA ADUANERA DE TRÁFICO</span></div>
        <div class="ts" style="white-space:normal">Guía didáctica paso a paso para el agente: determinar en minutos si un vehículo extranjero puede circular, requiere Acta de 5 días, denuncia/inmovilización o intervención para Aduanas</div>
       </div>
      </div>
@@ -13405,7 +13405,7 @@ function veOpen(sub){
   veState.sub=sub||'hub';
   if($('ve-hub'))$('ve-hub').classList.toggle('hide',veState.sub!=='hub');
   if($('ve-proto'))$('ve-proto').classList.toggle('hide',veState.sub!=='proto');
-  if($('ve-title'))$('ve-title').innerHTML=svg(veState.sub==='proto'?'clip':'globe',18)+(veState.sub==='proto'?' Protocolo para Matriculación':' Vehículos Extranjeros');
+  if($('ve-title'))$('ve-title').innerHTML=svg(veState.sub==='proto'?'clip':'globe',18)+(veState.sub==='proto'?' Matriculaciones y Materia Aduanera de Tráfico':' Vehículos Extranjeros');
   if($('btn-back-ve'))$('btn-back-ve').innerHTML=svg('back',15)+(veState.sub==='proto'?' Extranjeros':' Inicio');
   if(veState.sub==='proto')veRenderProto();
   window.scrollTo(0,0);
