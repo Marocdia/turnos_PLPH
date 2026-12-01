@@ -3907,6 +3907,9 @@ function authIsAdmin(){
 function authCanPersonajes(){
   return !!(authUser && (authIsAdmin() || authUser.accesoPersonajes===true));
 }
+function authIsOficial(){
+  return !!(authUser && authUser.oficial===true);
+}
 function fbAuthParam(){
   return (authUser&&authUser.idToken)?('?auth='+encodeURIComponent(authUser.idToken)):'';
 }
@@ -3991,6 +3994,7 @@ function authEnterApp(prof,sess){
     rol:prof.rol||'agente',
     estado:prof.estado||'activo',
     accesoPersonajes:!!prof.accesoPersonajes,
+    oficial:!!prof.oficial,
     idToken:sess.idToken,
     refreshToken:sess.refreshToken,
     exp:sess.exp
@@ -4154,6 +4158,7 @@ function authVerifyActive(){
       }
       authUser.rol=prof.rol||'agente';
       authUser.accesoPersonajes=!!prof.accesoPersonajes;
+      authUser.oficial=!!prof.oficial;
       authSaveSess(authUser);
       var isAdm=authIsAdmin();
       if($('nv-adm'))$('nv-adm').classList.toggle('hide',!isAdm);
@@ -4238,7 +4243,7 @@ function admRenderList(){
   var res=admUsers.filter(function(u){
     if(admFilter!=='all'&&u.estado!==admFilter)return false;
     if(!q)return true;
-    return ((u.nip||'')+' '+(u.nombre||'')+' '+(u.email||'')).toLowerCase().indexOf(q)>=0;
+    return ((u.nip||'')+' '+(u.nombre||'')+' '+(u.email||'')+' '+(u.oficial?'oficial':'agente')).toLowerCase().indexOf(q)>=0;
   });
 
   if(!res.length){
@@ -4248,11 +4253,13 @@ function admRenderList(){
 
   $('adm-list').innerHTML=res.map(function(u){
     var isMain=(u.email||'').toLowerCase()===FB_ADMIN_EMAIL.toLowerCase();
+    var isOf=(u.oficial===true);
     var stCls=u.estado==='activo'?'cd-p-L':(u.estado==='pendiente'?'cd-p-G':'cd-p-MG');
+    var ofBtn='<button type="button" class="btn sec" style="'+(isOf?'background:rgba(200,157,60,.22);border-color:var(--gold2);color:var(--gold2)':'')+'" onclick="admPatchUser(\''+u.uid+'\',{oficial:'+(isOf?'false':'true')+'})" title="Marcar o desmarcar categoría Oficial">'+(isOf?'✓ ':'')+'Oficial</button>';
     var h='<div class="adm-card st-'+esc(u.estado||'pendiente')+'">';
     h+='<div class="adm-top"><div><b style="font-size:15px;color:#fff">'+(u.nip?'NIP '+esc(u.nip)+' · ':'')+esc(u.nombre||'Sin nombre')+'</b><div style="font-size:12px;color:var(--mut)">'+esc(u.email||'')+'</div></div>';
     var hasPj=(u.rol==='admin'||isMain||u.accesoPersonajes===true);
-    h+='<div style="display:flex;gap:5px;flex-wrap:wrap"><span class="cd-pill '+stCls+'">'+esc((u.estado||'').toUpperCase())+'</span><span class="cd-pill cd-p-norm">'+esc((u.rol||'agente').toUpperCase())+'</span>'+(hasPj?'<span class="cd-pill cd-p-pt">PERSONAJES</span>':'')+'</div></div>';
+    h+='<div style="display:flex;gap:5px;flex-wrap:wrap"><span class="cd-pill '+stCls+'">'+esc((u.estado||'').toUpperCase())+'</span><span class="cd-pill '+(isOf?'cd-p-G':'cd-p-norm')+'">'+(isOf?'OFICIAL':'AGENTE')+'</span>'+(u.rol==='admin'?'<span class="cd-pill cd-p-norm">ADMIN</span>':'')+(hasPj?'<span class="cd-pill cd-p-pt">PERSONAJES</span>':'')+'</div></div>';
     if(u.ultimoAcceso){
       h+='<div style="font-size:11.5px;color:var(--mut)">Último acceso: '+esc(u.ultimoAcceso.replace('T',' ').slice(0,16))+'</div>';
     }
@@ -4261,8 +4268,10 @@ function admRenderList(){
       if(u.estado==='pendiente'){
         h+='<button type="button" class="btn" onclick="admPatchUser(\''+u.uid+'\',{estado:\'activo\'})">'+svg('check',13)+' Aprobar acceso</button>';
         h+='<button type="button" class="btn red" onclick="admPatchUser(\''+u.uid+'\',{estado:\'bloqueado\'})">Rechazar</button>';
+        h+=ofBtn;
       }else if(u.estado==='activo'){
         h+='<button type="button" class="btn red" onclick="admPatchUser(\''+u.uid+'\',{estado:\'bloqueado\'})">Bloquear acceso</button>';
+        h+=ofBtn;
         if(u.rol==='admin'){
           h+='<button type="button" class="btn sec" onclick="admPatchUser(\''+u.uid+'\',{rol:\'agente\'})">Quitar Admin</button>';
         }else{
@@ -4275,11 +4284,12 @@ function admRenderList(){
         }
       }else{
         h+='<button type="button" class="btn" onclick="admPatchUser(\''+u.uid+'\',{estado:\'activo\'})">Reactivar acceso</button>';
+        h+=ofBtn;
         h+='<button type="button" class="btn sec" onclick="admDeleteUser(\''+u.uid+'\')">'+svg('trash',13)+' Eliminar ficha</button>';
       }
       h+='</div>';
     }else{
-      h+='<div style="font-size:11.5px;color:var(--gold2);margin-top:6px">Administrador principal protegido</div>';
+      h+='<div class="adm-acts" style="align-items:center;justify-content:space-between"><span style="font-size:11.5px;color:var(--gold2)">Administrador principal protegido</span>'+ofBtn+'</div>';
     }
     h+='</div>';
     return h;
