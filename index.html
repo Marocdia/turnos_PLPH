@@ -3468,19 +3468,46 @@ var DEF_CAT=[
   {id:12,n:'Elecciones Generales 29N',a:179.38,i:'award'}
 ];
 
+var DEF_CAT_OFICIAL=[
+  {id:101,n:'Oficial Ordinario (OO · 8h)',a:280.80,i:'shield'},
+  {id:102,n:'Oficial Festivo/Nocturno (OF/ON · 8h)',a:311.60,i:'moon'},
+  {id:103,n:'Oficial Festivo Nocturno (OFN · 8h)',a:341.92,i:'siren'},
+  {id:104,n:'Servicios Especiales Ordinario',a:300.87,i:'car'},
+  {id:105,n:'Servicio Especial Extraordinario',a:120.36,i:'star'},
+  {id:106,n:'Servicio Especial Consideración',a:120.36,i:'clip'},
+  {id:107,n:'Juzgado Partido Judicial',a:120.36,i:'scale'},
+  {id:108,n:'Juzgado Provincia',a:144.41,i:'scale'},
+  {id:109,n:'Juzgado Fuera Provincia',a:156.46,i:'scale'},
+  {id:110,n:'Servicio Moto',a:14.46,i:'moto'},
+  {id:111,n:'Elecciones Generales 29N',a:179.38,i:'award'}
+];
+
 var DEF={
   cfg:{start:'2026-11-18',first:'M',seq:['M','T','N'],auto:false},
+  catRole:'agente',
   cat:JSON.parse(JSON.stringify(DEF_CAT)),
+  catOficial:JSON.parse(JSON.stringify(DEF_CAT_OFICIAL)),
   days:{},
   notes:{},
-  nid:13
+  nid:120
 };
 
 var S;
 try{S=JSON.parse(localStorage.getItem('plpilar')||'null')}catch(e){S=null}
 S=S||JSON.parse(JSON.stringify(DEF));
+function activeCat(){
+  if(S.catRole==='oficial'){
+    if(!Array.isArray(S.catOficial))S.catOficial=S.catOficial?Object.values(S.catOficial):JSON.parse(JSON.stringify(DEF_CAT_OFICIAL));
+    return S.catOficial;
+  }
+  if(!Array.isArray(S.cat))S.cat=S.cat?Object.values(S.cat):JSON.parse(JSON.stringify(DEF_CAT));
+  return S.cat;
+}
 function ensureDefaultCats(){
   if(!Array.isArray(S.cat))S.cat=S.cat?Object.values(S.cat):JSON.parse(JSON.stringify(DEF_CAT));
+  if(!Array.isArray(S.catOficial))S.catOficial=S.catOficial?Object.values(S.catOficial):JSON.parse(JSON.stringify(DEF_CAT_OFICIAL));
+  if(S.catRole!=='agente'&&S.catRole!=='oficial')S.catRole='agente';
+  if((S.nid||0)<120)S.nid=120;
   if(!S._m29n){
     var has29=S.cat.some(function(c){return c&&c.n&&c.n.toLowerCase().indexOf('elecciones generales 29n')>=0;});
     if(!has29){
@@ -4744,8 +4771,9 @@ function drawModal(){
   x.forEach(function(e,j){
     h+='<div class="row"><span class="ic-badge" style="margin:0">'+svg(e.i,14)+'</span><input class="nm" value="'+esc(e.n)+'" onchange="upd('+j+',\'n\',this.value)"><input class="am" type="number" step="0.01" value="'+e.a+'" onchange="upd('+j+',\'a\',this.value)"><button class="btn sec ico" onclick="del('+j+')" title="Eliminar">'+svg('trash',15)+'</button></div>';
   });
-  h+='<div style="margin-top:10px;font-size:12.5px;color:var(--mut)">Añadir (toca varias si hace falta):</div><div class="chips">';
-  S.cat.forEach(function(c){
+  var _rolLbl=(S.catRole==='oficial'?'Oficial':'Agente');
+  h+='<div style="margin-top:10px;font-size:12.5px;color:var(--mut)">Añadir · Tarifas <b style="color:var(--gold2)">'+_rolLbl+'</b> (toca varias si hace falta):</div><div class="chips">';
+  activeCat().forEach(function(c){
     h+='<button class="chip" onclick="addG('+c.id+')">'+svg(c.i,14)+' '+esc(c.n)+' · <b>'+eur(c.a)+'</b></button>';
   });
   var _rawN=(S.notes||{})[dk],L=Array.isArray(_rawN)?_rawN:(_rawN?Object.values(_rawN):[]);
@@ -4760,7 +4788,7 @@ function drawModal(){
 function closeM(){var nx=$('nx');if(nx&&nx.value.trim()){var nt=$('nt');nl(dk).push({x:nx.value.trim(),t:nt?nt.value:'',done:0,nt:0});save();dueCheck();}$('modal').classList.add('hide');draw()}
 $('modal').onclick=function(e){if(e.target===$('modal'))closeM()};
 function setShift(v){dd().s=v;clean();save();drawModal()}
-function addG(id){var c=S.cat.filter(function(z){return z.id===id})[0];if(!c)return;dd().x.push({n:c.n,a:c.a,i:c.i});save();drawModal()}
+function addG(id){var c=activeCat().filter(function(z){return z.id===id})[0];if(!c)return;dd().x.push({n:c.n,a:c.a,i:c.i});save();drawModal()}
 function upd(j,f,v){var e=dd().x[j];if(!e)return;e[f]=f==='a'?(parseFloat(v)||0):v;save();drawModal()}
 function del(j){dd().x.splice(j,1);clean();save();drawModal()}
 
@@ -4770,19 +4798,34 @@ function updN(j,f,v){var n=nl(dk)[j];n[f]=v;n.nt=0;save()}
 function delN(j){nl(dk).splice(j,1);if(!S.notes[dk].length)delete S.notes[dk];save();drawModal()}
 function togN(j){var n=nl(dk)[j];n.done=n.done?0:1;save();drawModal()}
 
+function setCatRole(r){
+  S.catRole=(r==='oficial'?'oficial':'agente');
+  save();
+  drawCat();
+}
 function drawCat(){
-  var h='<div class="card"><div class="card-hd">'+svg('eur',16)+' Tipos de gratificación</div><p style="color:var(--mut);font-size:13.5px;margin:4px 0 12px">Tarifas de Agente (turnos de 8 horas) y servicios generales. Cambiar un importe aquí no altera meses anteriores.</p>';
-  S.cat.forEach(function(c,j){
+  var isOf=(S.catRole==='oficial');
+  var list=activeCat();
+  var h='<div class="card"><div class="bar" style="flex-wrap:wrap;margin-bottom:6px"><div class="card-hd" style="margin:0">'+svg('eur',16)+' Tipos de gratificación</div><div class="tabs" style="margin:0"><button type="button" class="tab'+(!isOf?' on':'')+'" style="padding:5px 12px;font-size:12.5px" onclick="setCatRole(\'agente\')">Agente</button><button type="button" class="tab'+(isOf?' on':'')+'" style="padding:5px 12px;font-size:12.5px" onclick="setCatRole(\'oficial\')">Oficial</button></div></div>';
+  h+='<p style="color:var(--mut);font-size:13.5px;margin:4px 0 12px">Tarifas de <b style="color:var(--gold2)">'+(isOf?'Oficial':'Agente')+'</b> (turnos de 8 horas) y servicios generales. Los importes de la categoría seleccionada se aplicarán al añadir extras. Cambiar un importe aquí no altera meses anteriores.</p>';
+  list.forEach(function(c,j){
     var curI=LEGACY[c.i]||c.i;
     h+='<div class="row"><span class="ic-badge" style="margin:0">'+svg(curI,15)+'</span><select style="width:128px;font-size:13px" onchange="cu('+j+',\'i\',this.value);drawCat()">'+ICON_OPTS.map(function(o){return'<option value="'+o[0]+'"'+(o[0]===curI?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select><input class="nm" value="'+esc(c.n)+'" onchange="cu('+j+',\'n\',this.value)"><input class="am" type="number" step="0.01" value="'+c.a+'" onchange="cu('+j+',\'a\',this.value)"><button class="btn sec ico" onclick="cd('+j+')" title="Eliminar">'+svg('trash',15)+'</button></div>';
   });
-  h+='<div class="row" style="margin-top:12px;margin-bottom:0;justify-content:space-between;flex-wrap:wrap"><button class="btn" onclick="ca()">'+svg('plus',15)+' Nuevo tipo</button><button class="btn sec" style="font-size:13px" onclick="resetCat()">'+svg('refresh',14)+' Restaurar tarifas Agente</button></div></div>';
+  h+='<div class="row" style="margin-top:12px;margin-bottom:0;justify-content:space-between;flex-wrap:wrap"><button class="btn" onclick="ca()">'+svg('plus',15)+' Nuevo tipo</button><button class="btn sec" style="font-size:13px" onclick="resetCat()">'+svg('refresh',14)+' Restaurar tarifas '+(isOf?'Oficial':'Agente')+'</button></div></div>';
   $('t-cat').innerHTML=h;
 }
-function cu(j,f,v){S.cat[j][f]=f==='a'?(parseFloat(v)||0):v;save()}
-function cd(j){S.cat.splice(j,1);save();drawCat()}
-function ca(){S.cat.push({id:S.nid++,n:'Nueva gratificación',a:0,i:'star'});save();drawCat()}
-function resetCat(){if(!confirm('¿Restaurar la lista oficial de gratificaciones de Agente? Tus turnos y días ya guardados no se borrarán.'))return;S.cat=JSON.parse(JSON.stringify(DEF_CAT));S.nid=13;S._m29n=1;save();drawCat()}
+function cu(j,f,v){activeCat()[j][f]=f==='a'?(parseFloat(v)||0):v;save()}
+function cd(j){activeCat().splice(j,1);save();drawCat()}
+function ca(){activeCat().push({id:S.nid++,n:'Nueva gratificación',a:0,i:'star'});save();drawCat()}
+function resetCat(){
+  var isOf=(S.catRole==='oficial');
+  if(!confirm('¿Restaurar la lista oficial de gratificaciones de '+(isOf?'Oficial':'Agente')+'? Tus turnos y días ya guardados no se borrarán.'))return;
+  if(isOf){S.catOficial=JSON.parse(JSON.stringify(DEF_CAT_OFICIAL));}
+  else{S.cat=JSON.parse(JSON.stringify(DEF_CAT));S._m29n=1;}
+  if((S.nid||0)<120)S.nid=120;
+  save();drawCat();
+}
 
 function openRange(){
   var o=['M','T','N','L'].map(function(c){return '<option value="'+c+'"'+(rs===c?' selected':'')+'>'+SH[c].n+'</option>'}).join('');
