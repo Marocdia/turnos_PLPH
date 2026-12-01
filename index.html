@@ -4447,8 +4447,55 @@ function openCodFav(){
 }
 
 var curView='menu', navHist=[];
+var _histReady=false, _histUserArmed=false, _histExitTs=0;
+function histArm(fromGesture){
+  try{
+    if(!window.history||!history.pushState)return;
+    if(!_histReady){
+      history.replaceState({appGuard:'root'},'');
+      _histReady=true;
+    }
+    if(fromGesture&&!_histUserArmed){
+      _histUserArmed=true;
+      history.pushState({appGuard:'active'},'');
+      return;
+    }
+    if(!history.state||history.state.appGuard!=='active'){
+      history.pushState({appGuard:'active'},'');
+    }
+  }catch(e){}
+}
+function navCanBack(){
+  if($('modal')&&!$('modal').classList.contains('hide'))return true;
+  if(curView!=='menu')return true;
+  if(typeof dashEdit!=='undefined'&&dashEdit)return true;
+  return false;
+}
+window.addEventListener('popstate',function(){
+  if(!$('app')||$('app').classList.contains('hide'))return;
+  if(navCanBack()){
+    _histExitTs=0;
+    navBack();
+    histArm(false);
+    return;
+  }
+  var now=Date.now();
+  if(now-_histExitTs<2500){
+    _histExitTs=0;
+    try{history.back();}catch(e){}
+    return;
+  }
+  _histExitTs=now;
+  banner('Pulsa atrás de nuevo para salir de la aplicación.','');
+  histArm(false);
+});
+document.addEventListener('pointerdown',function(){
+  if(!_histUserArmed&&$('app')&&!$('app').classList.contains('hide'))histArm(true);
+},{passive:true});
+
 function navBack(){
   if($('modal')&&!$('modal').classList.contains('hide')){closeM();return;}
+  if(curView==='menu'&&typeof dashEdit!=='undefined'&&dashEdit){dashExitEdit();return;}
   if(curView==='establecimientos'){
     if(esView==='locales'){
       if(!$('es-loc-form-view').classList.contains('hide')||!$('es-loc-detail-view').classList.contains('hide')){esLocShow('list');return;}
@@ -4490,6 +4537,7 @@ function go(v,fromBack){
   if(v==='menu')navHist=[];
   if(v!=='menu'&&typeof dashExitEdit==='function')dashExitEdit();
   curView=v;
+  if(!fromBack)histArm(true);
   if($('fab-nav'))$('fab-nav').classList.toggle('hide',v==='menu');
   if(v!=='drogas')resetDrugs(true);
   $('menu').classList.toggle('hide',v!=='menu');
@@ -8460,6 +8508,7 @@ renderContraste();
 renderDrugs();
 renderDash();
 setEsc();
+histArm(false);
 authAutoRestore();
 setInterval(authVerifyActive,60000);
 updateStatusBar();
