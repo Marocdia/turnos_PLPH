@@ -1505,6 +1505,8 @@ td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .gst-thumb{position:relative;width:72px;height:72px;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#050a14;cursor:pointer}
 .gst-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .gst-thumb button{position:absolute;top:2px;right:2px;width:20px;height:20px;border-radius:50%;border:0;background:rgba(125,29,44,.92);color:#fff;font-weight:800;cursor:pointer;line-height:1;padding:0;font-size:12px}
+.gst-up-txt{font-size:13.5px;color:#eef3fa;white-space:pre-wrap;word-break:break-word;line-height:1.4;cursor:pointer;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gst-up-txt.open{display:block;-webkit-line-clamp:unset;overflow:visible}
 
 </style>
 </head>
@@ -13960,7 +13962,7 @@ function gstRenderDay(){
       }
       h+='<button type="button" class="btn sec ico" style="padding:4px 7px" onclick="gstDelDayItem(\''+k+'\','+idx+')" title="Eliminar">'+svg('trash',13)+'</button>';
       h+='</div></div>';
-      h+='<div style="font-size:13.5px;color:#eef3fa;white-space:pre-wrap;line-height:1.4;'+(it.done?'text-decoration:line-through;opacity:.65':'')+'">'+esc(it.texto||'')+'</div>';
+      h+='<div class="gst-up-txt" style="'+(it.done?'text-decoration:line-through;opacity:.65':'')+'" onclick="this.classList.toggle(\'open\')" title="Pulsa para desplegar o contraer">'+esc(it.texto||'')+'</div>';
       if(it.fotos&&it.fotos.length){
         h+='<div class="gst-thumbs">'+it.fotos.map(function(src){
           return '<div class="gst-thumb" onclick="gstZoomImg(\''+src+'\')"><img src="'+src+'" alt="Foto"></div>';
