@@ -3333,6 +3333,9 @@ td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
 
     <!-- PANEL DEL DÍA SELECCIONADO -->
     <div class="pc-card" id="gst-day-panel"></div>
+
+    <!-- PRÓXIMAS NOTAS Y RECORDATORIOS POR PROXIMIDAD -->
+    <div class="card" id="gst-upcoming-panel"></div>
    </div>
 
    <!-- PESTAÑA 2: RECIBOS Y PAGOS -->
@@ -3747,6 +3750,7 @@ function syncPersonalFromCloud(showToast){
         if(curView==='turnos')draw();
         if(curView==='bloc')renderBloc();
         if(curView==='codificado')renderCod();
+        if(curView==='gestion')renderGestion();
         if(showToast)banner('Cuadrante y Bloc de Notas sincronizados desde la nube.','');
       }else{
         return syncPersonalPush(showToast);
@@ -13834,6 +13838,8 @@ var gstState={
   Mo:(new Date()).getMonth(),
   selKey:key((new Date()).getFullYear(),(new Date()).getMonth(),(new Date()).getDate()),
   dayPhotos:[],
+  upFilter:'prox',
+  upShowAll:false,
   recEditId:null,
   recMet:'Efectivo',
   sigs:{pag:'',mrd:''}
@@ -13863,7 +13869,7 @@ function gstSetTab(t){
   $('gt-rec').classList.toggle('on',t==='rec');
   $('gst-t-cal').classList.toggle('hide',t!=='cal');
   $('gst-t-rec').classList.toggle('hide',t!=='rec');
-  if(t==='cal'){gstRenderCal();gstRenderDay();}
+  if(t==='cal'){gstRenderCal();gstRenderDay();gstRenderUpcoming();}
   else{gstRecShow('list');}
 }
 
@@ -14024,6 +14030,7 @@ function gstSaveDayItem(){
   save();
   gstRenderCal();
   gstRenderDay();
+  gstRenderUpcoming();
   dueCheck();
   banner('Guardado en el calendario.','');
 }
@@ -14034,6 +14041,7 @@ function gstTogDayDone(k,idx){
   it.done=it.done?0:1;
   save();
   gstRenderDay();
+  gstRenderUpcoming();
 }
 
 function gstDelDayItem(k,idx){
@@ -14045,11 +14053,117 @@ function gstDelDayItem(k,idx){
   save();
   gstRenderCal();
   gstRenderDay();
+  gstRenderUpcoming();
 }
 
 function gstZoomImg(src){
   $('modal').innerHTML='<div class="mb" style="text-align:center"><img src="'+src+'" style="max-width:100%;max-height:72vh;border-radius:10px;border:1px solid var(--line)"><div style="margin-top:10px"><button type="button" class="btn" style="width:100%" onclick="$(\'modal\').classList.add(\'hide\')">Cerrar</button></div></div>';
   $('modal').classList.remove('hide');
+}
+
+function gstSetUpFilter(f){
+  gstState.upFilter=f;
+  gstState.upShowAll=false;
+  gstRenderUpcoming();
+}
+function gstToggleUpAll(){
+  gstState.upShowAll=!gstState.upShowAll;
+  gstRenderUpcoming();
+}
+function gstJumpToDay(k){
+  var p=k.split('-');
+  if(p.length===3){
+    gstState.Y=parseInt(p[0],10);
+    gstState.Mo=parseInt(p[1],10)-1;
+  }
+  gstSelectDay(k);
+  var dp=$('gst-day-panel');
+  if(dp&&dp.scrollIntoView)dp.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function gstRenderUpcoming(){
+  var box=$('gst-upcoming-panel');
+  if(!box)return;
+  var gd=gstData();
+  var now=new Date();
+  var todayUTC=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+  var todayKey=key(now.getFullYear(),now.getMonth(),now.getDate());
+  var prox=[], past=[];
+  Object.keys(gd.days||{}).forEach(function(dk){
+    var arr=Array.isArray(gd.days[dk])?gd.days[dk]:(gd.days[dk]?Object.values(gd.days[dk]):[]);
+    arr.forEach(function(it,idx){
+      if(!it||it.tipo==='pago')return;
+      var p=dk.split('-');
+      var dUTC=Date.UTC(+p[0],(+p[1])-1,+p[2]);
+      var diff=Math.round((dUTC-todayUTC)/864e5);
+      var entry={k:dk,idx:idx,it:it,diff:diff,hora:it.hora||''};
+      if(dk>=todayKey&&!it.done)prox.push(entry);
+      else past.push(entry);
+    });
+  });
+  prox.sort(function(a,b){
+    if(a.k!==b.k)return a.k<b.k?-1:1;
+    var ha=a.hora||'99:99', hb=b.hora||'99:99';
+    return ha<hb?-1:(ha>hb?1:0);
+  });
+  past.sort(function(a,b){
+    if(a.k!==b.k)return a.k>b.k?-1:1;
+    var ha=a.hora||'', hb=b.hora||'';
+    return ha>hb?-1:(ha<hb?1:0);
+  });
+
+  var isProx=(gstState.upFilter!=='past');
+  var list=isProx?prox:past;
+  var limit=gstState.upShowAll?list.length:6;
+  var shown=list.slice(0,limit);
+  var rem=list.length-shown.length;
+
+  var h='<div class="bar" style="flex-wrap:wrap;margin-bottom:8px">';
+  h+='<div class="card-hd" style="margin:0">'+svg('bell',15)+' Notas y recordatorios por proximidad</div>';
+  h+='<div class="tabs" style="margin:0">';
+  h+='<button type="button" class="tab'+(isProx?' on':'')+'" style="padding:4px 10px;font-size:12px" onclick="gstSetUpFilter(\'prox\')">Próximos ('+prox.length+')</button>';
+  h+='<button type="button" class="tab'+(!isProx?' on':'')+'" style="padding:4px 10px;font-size:12px" onclick="gstSetUpFilter(\'past\')">Anteriores / Hechos ('+past.length+')</button>';
+  h+='</div></div>';
+
+  if(!list.length){
+    h+='<div style="text-align:center;color:var(--mut);font-size:13px;padding:12px 6px">'+(isProx?'No hay notas ni recordatorios próximos.':'No hay notas anteriores ni completadas.')+'</div>';
+  }else{
+    h+='<div class="bn-list">';
+    shown.forEach(function(e){
+      var it=e.it, isRec=(it.tipo==='rec');
+      var brd=isRec?'var(--gold2)':'#5fa8ff';
+      var rel='';
+      if(e.diff===0)rel='HOY';
+      else if(e.diff===1)rel='MAÑANA';
+      else if(e.diff>1)rel='En '+e.diff+' días';
+      else if(e.diff===-1)rel='Ayer';
+      else rel='Hace '+Math.abs(e.diff)+' días';
+      var dtStr=new Date(e.k+'T12:00:00').toLocaleDateString('es-ES',{weekday:'short',day:'2-digit',month:'short',year:'numeric'});
+      h+='<div class="bn-card" style="border-left-color:'+brd+';padding:10px 11px">';
+      h+='<div class="bn-top" style="margin-bottom:5px">';
+      h+='<div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center">';
+      h+='<span class="cd-pill '+(e.diff===0?'cd-p-MG':(e.diff>0?'cd-p-G':'cd-p-norm'))+'">'+esc(rel)+'</span>';
+      h+='<span class="cd-pill '+(isRec?'cd-p-G':'cd-p-norm')+'">'+(isRec?'RECORDATORIO':'APUNTE')+(e.hora?' · '+esc(e.hora):'')+'</span>';
+      h+='<span style="font-size:11.5px;color:var(--mut);text-transform:capitalize">'+esc(dtStr)+'</span>';
+      if(it.fotos&&it.fotos.length)h+='<span class="cd-pill cd-p-pt">📷 '+it.fotos.length+'</span>';
+      h+='</div>';
+      h+='<div style="display:flex;gap:5px;align-items:center">';
+      if(isRec){
+        h+='<label style="display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:var(--mut);cursor:pointer"><input type="checkbox" '+(it.done?'checked':'')+' onchange="gstTogDayDone(\''+e.k+'\','+e.idx+')" style="width:15px;height:15px;accent-color:var(--green)"> Hecho</label>';
+      }
+      h+='<button type="button" class="btn sec" style="padding:4px 8px;font-size:11.5px" onclick="gstJumpToDay(\''+e.k+'\')">Ir al día</button>';
+      h+='</div></div>';
+      h+='<div style="font-size:13.5px;color:#eef3fa;white-space:pre-wrap;line-height:1.4;'+(it.done?'text-decoration:line-through;opacity:.65':'')+'">'+esc(it.texto||'')+'</div>';
+      h+='</div>';
+    });
+    h+='</div>';
+
+    if(list.length>6){
+      h+='<div style="text-align:center;margin-top:10px">';
+      h+='<button type="button" class="btn sec" style="width:100%;font-size:12.5px" onclick="gstToggleUpAll()">'+(gstState.upShowAll?'Mostrar solo los 6 más próximos':'Ver todos los restantes (+'+rem+' más · total '+list.length+')')+'</button>';
+      h+='</div>';
+    }
+  }
+  box.innerHTML=h;
 }
 
 /* ==================== RECIBOS Y PAGOS (MRD · SIN LOGO GAO) ==================== */
