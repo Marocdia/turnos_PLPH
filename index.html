@@ -1481,6 +1481,31 @@ td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
   .fab-nav{right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));gap:6px}
   .fab-btn{padding:6px 10px;font-size:11.5px}
 }
+
+/* Módulo GESTIÓN (Privado 14279) */
+.gst-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.gst-dc{
+  min-height:68px;border:1px solid var(--line);border-radius:9px;padding:5px 3px;
+  background:var(--card2);cursor:pointer;display:flex;flex-direction:column;
+  align-items:center;justify-content:space-between;text-align:center;gap:2px;
+  transition:border-color .14s,transform .08s;
+}
+.gst-dc:hover{border-color:rgba(200,157,60,.55)}
+.gst-dc:active{transform:scale(.97)}
+.gst-dc.today{outline:2px solid var(--gold2);outline-offset:-1px}
+.gst-dc.sel{border-color:var(--gold2);background:rgba(200,157,60,.16)}
+.gst-dc .gn{font-size:12px;font-weight:700;color:#eef3fa}
+.gst-dc .gdots{display:flex;gap:3px;flex-wrap:wrap;justify-content:center;min-height:10px}
+.gst-dot{width:7px;height:7px;border-radius:50%;display:inline-block}
+.gst-dot.ap{background:#5fa8ff}
+.gst-dot.re{background:var(--gold2)}
+.gst-dot.pg{background:var(--green)}
+.gst-dot.ph{background:#c7a4f7}
+.gst-thumbs{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.gst-thumb{position:relative;width:72px;height:72px;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#050a14;cursor:pointer}
+.gst-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.gst-thumb button{position:absolute;top:2px;right:2px;width:20px;height:20px;border-radius:50%;border:0;background:rgba(125,29,44,.92);color:#fff;font-weight:800;cursor:pointer;line-height:1;padding:0;font-size:12px}
+
 </style>
 </head>
 <body>
@@ -3274,6 +3299,139 @@ td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
    </div>
   </div>
 
+  <!-- MÓDULO GESTIÓN (EXCLUSIVO NIP 14279) -->
+  <div id="gestion" class="hide wrap-sm">
+   <div class="view-hd">
+    <div>
+     <h2 id="gst-title"></h2>
+     <div style="font-size:12px;color:var(--mut);margin-top:2px">Área privada MRD · Calendario de apuntes, fotos, recordatorios y recibos de pago</div>
+    </div>
+    <button class="btn sec" onclick="go('menu')" id="btn-back-gst"></button>
+   </div>
+
+   <div class="tabs" id="gst-tabs">
+    <button type="button" class="tab on" id="gt-cal" onclick="gstSetTab('cal')"></button>
+    <button type="button" class="tab" id="gt-rec" onclick="gstSetTab('rec')"></button>
+   </div>
+
+   <!-- PESTAÑA 1: CALENDARIO DE GESTIÓN -->
+   <div id="gst-t-cal" class="pc-panel">
+    <div class="card" style="padding:10px 8px">
+     <div class="bar">
+      <button type="button" class="btn sec ico" onclick="gstMv(-1)" aria-label="Mes anterior">◀</button>
+      <h3 id="gst-mon-lbl" style="text-align:center;margin:0;text-transform:capitalize"></h3>
+      <button type="button" class="btn sec ico" onclick="gstMv(1)" aria-label="Mes siguiente">▶</button>
+     </div>
+     <div class="gst-cal" id="gst-cal-grid"></div>
+     <div class="leg" style="justify-content:center;margin-top:9px">
+      <span class="leg-item"><i class="gst-dot ap"></i> Apunte</span>
+      <span class="leg-item"><i class="gst-dot re"></i> Recordatorio</span>
+      <span class="leg-item"><i class="gst-dot ph"></i> Foto</span>
+      <span class="leg-item"><i class="gst-dot pg"></i> Pago / Recibo</span>
+     </div>
+    </div>
+
+    <!-- PANEL DEL DÍA SELECCIONADO -->
+    <div class="pc-card" id="gst-day-panel"></div>
+   </div>
+
+   <!-- PESTAÑA 2: RECIBOS Y PAGOS -->
+   <div id="gst-t-rec" class="hide pc-panel">
+    <!-- VISTA LISTADO -->
+    <div id="gst-rec-list-view">
+     <div class="card" style="padding:12px">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:10px">
+       <button type="button" class="btn" id="gst-btn-new-rec" onclick="gstRecNew()"></button>
+       <span id="gst-rec-tot" style="font-size:12.5px;color:var(--gold2);font-weight:700">0 recibos · 0,00 €</span>
+      </div>
+      <div class="bn-grid2" style="margin-bottom:0">
+       <input class="bn-in" id="gst-rec-q" type="search" placeholder="Buscar pagador, concepto, nº recibo..." oninput="gstRenderRecList()">
+       <select class="bn-in" id="gst-rec-fmet" onchange="gstRenderRecList()">
+        <option value="">Todos los métodos</option>
+        <option value="Efectivo">Efectivo</option>
+        <option value="Transferencia">Transferencia</option>
+        <option value="Bizum">Bizum</option>
+       </select>
+      </div>
+     </div>
+     <div id="gst-rec-cards" class="bn-list"></div>
+    </div>
+
+    <!-- VISTA FORMULARIO NUEVO / EDITAR RECIBO -->
+    <div id="gst-rec-form-view" class="hide">
+     <div class="pc-card">
+      <div class="bar" style="margin-bottom:10px">
+       <div>
+        <h3 style="margin:0;font-size:16px" id="gst-rf-title">Nuevo pago / recibo</h3>
+        <div style="font-size:12px;color:var(--gold2);margin-top:2px" id="gst-rf-num"></div>
+       </div>
+       <button type="button" class="btn sec" style="padding:6px 10px;font-size:12px" onclick="gstRecShow('list')">Cancelar</button>
+      </div>
+
+      <div class="dr-lbl">1. Método de pago y fecha</div>
+      <div class="pc-opts" id="gst-met-opts" style="margin-bottom:10px"></div>
+      <div class="bn-grid2">
+       <input class="bn-in" id="gr-fecha" type="date">
+       <input class="bn-in" id="gr-imp" type="number" inputmode="decimal" step="0.01" min="0" placeholder="Importe (€) *">
+      </div>
+
+      <div class="dr-lbl" style="margin-top:10px">2. Datos de la persona que paga y concepto</div>
+      <div class="bn-grid2">
+       <input class="bn-in" id="gr-nom" placeholder="Nombre y apellidos del pagador *">
+       <input class="bn-in" id="gr-dni" placeholder="DNI / NIE (opcional)" style="text-transform:uppercase">
+      </div>
+      <div class="bn-grid2">
+       <input class="bn-in" id="gr-tel" type="tel" placeholder="Teléfono (opcional)">
+       <input class="bn-in" id="gr-emisor" value="MRD" readonly style="opacity:.85" title="Receptor / Emisor">
+      </div>
+      <div style="margin-bottom:8px">
+       <input class="bn-in" id="gr-con" placeholder="Concepto del pago *">
+      </div>
+      <textarea class="bn-ta" id="gr-obs" style="min-height:64px" placeholder="Observaciones (opcional)..."></textarea>
+
+      <!-- BLOQUE FIRMAS (VISIBLE EN EFECTIVO Y OPCIONAL) -->
+      <div id="gst-sig-block" style="margin-top:12px">
+       <div class="dr-lbl">3. Firmas del recibo en pantalla (pulsa para desplegar y firmar)</div>
+       <div class="sig-acc">
+        <button type="button" class="sig-hd" onclick="gstSigToggle('pag')">
+         <span>✍ Firma de la persona que paga</span>
+         <span class="sig-st" id="gst-st-pag">Pendiente</span>
+        </button>
+        <div class="sig-body hide" id="gst-body-pag">
+         <div class="sig-canvas-wrap"><canvas class="sig-canvas" id="gst-cv-pag"></canvas></div>
+         <div style="display:flex;gap:6px;justify-content:flex-end">
+          <button type="button" class="btn sec" style="padding:5px 10px;font-size:12px" onclick="gstSigClear('pag')">Borrar</button>
+          <button type="button" class="btn" style="padding:5px 12px;font-size:12px" onclick="gstSigConfirm('pag')">Guardar firma</button>
+         </div>
+        </div>
+       </div>
+       <div class="sig-acc">
+        <button type="button" class="sig-hd" onclick="gstSigToggle('mrd')">
+         <span>✍ Firma receptor (MRD)</span>
+         <span class="sig-st" id="gst-st-mrd">Pendiente</span>
+        </button>
+        <div class="sig-body hide" id="gst-body-mrd">
+         <div class="sig-canvas-wrap"><canvas class="sig-canvas" id="gst-cv-mrd"></canvas></div>
+         <div style="display:flex;gap:6px;justify-content:flex-end">
+          <button type="button" class="btn sec" style="padding:5px 10px;font-size:12px" onclick="gstSigClear('mrd')">Borrar</button>
+          <button type="button" class="btn" style="padding:5px 12px;font-size:12px" onclick="gstSigConfirm('mrd')">Guardar firma</button>
+         </div>
+        </div>
+       </div>
+      </div>
+
+      <div class="pc-nav">
+       <button type="button" class="btn sec" onclick="gstRecShow('list')">Cancelar</button>
+       <button type="button" class="btn" id="gst-save-rec-btn" onclick="gstRecSave()"></button>
+      </div>
+     </div>
+    </div>
+
+    <!-- VISTA DETALLE RECIBO / PDF -->
+    <div id="gst-rec-detail-view" class="hide"></div>
+   </div>
+  </div>
+
   <!-- MÓDULO ADMINISTRACIÓN DE USUARIOS Y ACCESOS -->
   <div id="admin" class="hide wrap-sm">
    <div class="view-hd">
@@ -3442,7 +3600,8 @@ var DASH_TOOLS=[
   {t:'VIOGEN',s:'Resumen VioGén y Violencia Dom.',i:'viogen',c:'c-purp'},
   {t:'VMP',s:'Protocolo VMP/VPL, clasificación e infracciones',i:'vmp',c:'c-amber',act:1,go:'vmp'},
   {t:'PRIMEROS AUXILIOS',s:'RCP adulto con metrónomo sonoro y guía DESA',i:'hosp',c:'c-crim',act:1,go:'auxilios'},
-  {t:'VEHÍCULOS EXTRANJEROS',s:'Protocolo matriculación, aduanas y seguros',i:'globe',c:'c-teal',act:1,go:'extranjeros'}
+  {t:'VEHÍCULOS EXTRANJEROS',s:'Protocolo matriculación, aduanas y seguros',i:'globe',c:'c-teal',act:1,go:'extranjeros'},
+  {t:'GESTIÓN',s:'Calendario privado, apuntes, fotos y recibos MRD',i:'folder',c:'c-gold',act:1,go:'gestion'}
 ];
 
 var SH={
@@ -3855,8 +4014,8 @@ function dashBindEvents(){
 
 function renderDash(){
   var lists=dashGetLists();
-  var canPj=authCanPersonajes();
-  function allowTile(item){return item.go!=='personajes'||canPj;}
+  var canPj=authCanPersonajes(), canGst=authIs14279();
+  function allowTile(item){if(item.go==='personajes'&&!canPj)return false;if(item.go==='gestion'&&!canGst)return false;return true;}
   function tileHtml(item){
     var cls='dtile'+(item.act?' act':'');
     var click=item.go?' onclick="dashTileClick(\''+item.go+'\')"':'';
@@ -3909,6 +4068,12 @@ function authCanPersonajes(){
 }
 function authIsOficial(){
   return !!(authUser && authUser.oficial===true);
+}
+function authIs14279(){
+  if(!authUser)return false;
+  var nip=String(authUser.nip||'').trim();
+  var em=String(authUser.email||'').trim().toLowerCase();
+  return nip==='14279'||em===FB_ADMIN_EMAIL.toLowerCase();
 }
 function fbAuthParam(){
   return (authUser&&authUser.idToken)?('?auth='+encodeURIComponent(authUser.idToken)):'';
@@ -4558,6 +4723,8 @@ function navBack(){
     if(typeof ordState!=='undefined'&&ordState.view!=='hub'){ordBack();return;}
   }else if(curView==='personajes'){
     if(!$('pj-form-view').classList.contains('hide')||!$('pj-detail-view').classList.contains('hide')){pjShow('list');return;}
+  }else if(curView==='gestion'){
+    if(gstState.tab==='rec'&&(!$('gst-rec-form-view').classList.contains('hide')||!$('gst-rec-detail-view').classList.contains('hide'))){gstRecShow('list');return;}
   }else if(curView==='permisos'){
     if(typeof pmPath!=='undefined'&&pmPath.length>1){pmJump(pmPath.length-2);return;}
   }
@@ -4595,6 +4762,7 @@ function go(v,fromBack){
   $('lo415').classList.toggle('hide',v!=='lo415');
   $('oxido').classList.toggle('hide',v!=='oxido');
   if($('admin'))$('admin').classList.toggle('hide',v!=='admin');
+  if($('gestion'))$('gestion').classList.toggle('hide',v!=='gestion');
   if($('ordenanzas'))$('ordenanzas').classList.toggle('hide',v!=='ordenanzas');
   if($('vtc'))$('vtc').classList.toggle('hide',v!=='vtc');
   if($('personajes'))$('personajes').classList.toggle('hide',v!=='personajes');
@@ -4630,6 +4798,7 @@ renderContraste();
   if(v==='personajes'){if(!authCanPersonajes()){banner('No tienes permiso para acceder a Personajes.','');go('menu');return;}pjOpen();}
   if(v==='oxido')renderOxido();
   if(v==='admin'){if(!authIsAdmin()){go('menu');return;}admLoadUsers(false);avisosLoadAdmin(false);}
+  if(v==='gestion'){if(!authIs14279()){banner('Acceso restringido.','');go('menu');return;}renderGestion();}
 }
 
 function initStaticIcons(){
@@ -4743,6 +4912,12 @@ function initStaticIcons(){
   if($('ord-ic-act'))$('ord-ic-act').innerHTML=svg('edit',22);
   if($('oa-btn-new'))$('oa-btn-new').innerHTML=svg('plus',15)+' Nueva Acta Denuncia';
   if($('oa-save-btn'))$('oa-save-btn').innerHTML=svg('save',15)+' Guardar y ver Acta Denuncia';
+  if($('gst-title'))$('gst-title').innerHTML=svg('folder',18)+' Gestión Privada (MRD)';
+  if($('btn-back-gst'))$('btn-back-gst').innerHTML=svg('back',15)+' Inicio';
+  if($('gt-cal'))$('gt-cal').innerHTML=svg('cal',14)+' Calendario y Apuntes';
+  if($('gt-rec'))$('gt-rec').innerHTML=svg('eur',14)+' Recibos y Pagos';
+  if($('gst-btn-new-rec'))$('gst-btn-new-rec').innerHTML=svg('plus',15)+' Nuevo pago / recibo';
+  if($('gst-save-rec-btn'))$('gst-save-rec-btn').innerHTML=svg('save',15)+' Guardar recibo y apuntar';
 }
 
 document.querySelectorAll('#maintabs .tab').forEach(function(b){
@@ -4977,6 +5152,16 @@ function fire(x,t){try{if('Notification' in window&&Notification.permission==='g
 function dueCheck(){
   var t=new Date(),k=key(t.getFullYear(),t.getMonth(),t.getDate()),hm=pad(t.getHours())+':'+pad(t.getMinutes()),_dn=(S.notes||{})[k],L=Array.isArray(_dn)?_dn:(_dn?Object.values(_dn):[]),ch=false;
   L.forEach(function(n){if(n.done||n.nt)return;if(n.t&&n.t>hm)return;n.nt=1;ch=true;fire(n.x,n.t)});
+  if(S.gestion&&S.gestion.days){
+    var gL=S.gestion.days[k];
+    if(Array.isArray(gL)){
+      gL.forEach(function(it){
+        if(!it||it.done||it.nt||it.tipo!=='rec')return;
+        if(it.hora&&it.hora>hm)return;
+        it.nt=1;ch=true;fire('[GESTIÓN] '+(it.texto||'Recordatorio'),it.hora||'');
+      });
+    }
+  }
   if(ch)save();
 }
 
@@ -13639,6 +13824,550 @@ function veCopyActa(tipo){
   }else{
     prompt('Copia el texto:',txt);
   }
+}
+
+
+/* ==================== MÓDULO GESTIÓN (EXCLUSIVO 14279 · MRD) ==================== */
+var gstState={
+  tab:'cal',
+  Y:(new Date()).getFullYear(),
+  Mo:(new Date()).getMonth(),
+  selKey:key((new Date()).getFullYear(),(new Date()).getMonth(),(new Date()).getDate()),
+  dayPhotos:[],
+  recEditId:null,
+  recMet:'Efectivo',
+  sigs:{pag:'',mrd:''}
+};
+
+function gstData(){
+  if(!S.gestion||typeof S.gestion!=='object')S.gestion={days:{},recibos:[],nextRec:1};
+  if(!S.gestion.days)S.gestion.days={};
+  if(!Array.isArray(S.gestion.recibos))S.gestion.recibos=S.gestion.recibos?Object.values(S.gestion.recibos):[];
+  if(!S.gestion.nextRec)S.gestion.nextRec=S.gestion.recibos.length+1;
+  return S.gestion;
+}
+
+function gstDayArr(k){
+  var gd=gstData();
+  if(!Array.isArray(gd.days[k]))gd.days[k]=gd.days[k]?Object.values(gd.days[k]):[];
+  return gd.days[k];
+}
+
+function renderGestion(){
+  gstSetTab(gstState.tab);
+}
+
+function gstSetTab(t){
+  gstState.tab=t;
+  $('gt-cal').classList.toggle('on',t==='cal');
+  $('gt-rec').classList.toggle('on',t==='rec');
+  $('gst-t-cal').classList.toggle('hide',t!=='cal');
+  $('gst-t-rec').classList.toggle('hide',t!=='rec');
+  if(t==='cal'){gstRenderCal();gstRenderDay();}
+  else{gstRecShow('list');}
+}
+
+function gstMv(n){
+  gstState.Mo+=n;
+  if(gstState.Mo<0){gstState.Mo=11;gstState.Y--;}
+  if(gstState.Mo>11){gstState.Mo=0;gstState.Y++;}
+  gstRenderCal();
+}
+
+function gstSelectDay(k){
+  gstState.selKey=k;
+  gstState.dayPhotos=[];
+  gstRenderCal();
+  gstRenderDay();
+}
+
+function gstRenderCal(){
+  var y=gstState.Y, m=gstState.Mo;
+  var first=new Date(y,m,1), last=new Date(y,m+1,0);
+  var nm=first.toLocaleDateString('es-ES',{month:'long',year:'numeric'});
+  $('gst-mon-lbl').textContent=nm;
+  var gd=gstData();
+  var now=new Date(), tk=key(now.getFullYear(),now.getMonth(),now.getDate());
+  var h=['L','M','X','J','V','S','D'].map(function(d){return '<div class="dh">'+d+'</div>';}).join('');
+  var padStart=(first.getDay()+6)%7;
+  for(var i=0;i<padStart;i++)h+='<div></div>';
+  for(var d=1;d<=last.getDate();d++){
+    var k=key(y,m,d);
+    var arr=Array.isArray(gd.days[k])?gd.days[k]:(gd.days[k]?Object.values(gd.days[k]):[]);
+    var hasAp=false, hasRe=false, hasPg=false, hasPh=false;
+    arr.forEach(function(it){
+      if(!it)return;
+      if(it.tipo==='rec')hasRe=true;
+      else if(it.tipo==='pago')hasPg=true;
+      else hasAp=true;
+      if(it.fotos&&it.fotos.length)hasPh=true;
+    });
+    var dots='';
+    if(hasAp)dots+='<i class="gst-dot ap"></i>';
+    if(hasRe)dots+='<i class="gst-dot re"></i>';
+    if(hasPh)dots+='<i class="gst-dot ph"></i>';
+    if(hasPg)dots+='<i class="gst-dot pg"></i>';
+    var cls='gst-dc'+(k===tk?' today':'')+(k===gstState.selKey?' sel':'');
+    h+='<div class="'+cls+'" onclick="gstSelectDay(\''+k+'\')"><div class="gn">'+d+'</div><div class="gdots">'+dots+'</div></div>';
+  }
+  $('gst-cal-grid').innerHTML=h;
+}
+
+function gstRenderDay(){
+  var k=gstState.selKey;
+  var dt=new Date(k+'T12:00:00').toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  var arr=gstDayArr(k);
+  var h='<div class="bar" style="margin-bottom:8px;flex-wrap:wrap"><div class="card-hd" style="margin:0;text-transform:capitalize">'+svg('cal',16)+' '+esc(dt)+'</div>';
+  h+='<button type="button" class="btn sec" style="padding:5px 10px;font-size:12px" onclick="gstRecNewForDay(\''+k+'\')">'+svg('eur',13)+' Nuevo recibo este día</button></div>';
+
+  /* Composer rápido */
+  h+='<div style="background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:12px">';
+  h+='<div class="dr-lbl" style="margin-bottom:6px">Añadir apunte o recordatorio</div>';
+  h+='<div class="bn-grid2" style="margin-bottom:6px">';
+  h+='<select class="bn-in" id="gd-tipo" style="padding:8px 9px;font-size:13.5px"><option value="apunte">Apunte / Nota</option><option value="rec">Recordatorio con aviso</option></select>';
+  h+='<input class="bn-in" id="gd-hora" type="time" style="padding:8px 9px;font-size:13.5px" title="Hora (opcional)">';
+  h+='</div>';
+  h+='<textarea class="bn-ta" id="gd-txt" style="min-height:60px;font-size:13.5px" placeholder="Escribe el apunte o recordatorio para este día..."></textarea>';
+  h+='<div class="bn-photo-box" style="margin-top:6px"><div class="bn-photo-bar">';
+  h+='<label class="btn sec">📷 Hacer foto<input type="file" accept="image/*" capture="environment" style="display:none" onchange="gstAddDayPhotos(this)"></label>';
+  h+='<label class="btn sec">🖼 Galería<input type="file" accept="image/*" multiple style="display:none" onchange="gstAddDayPhotos(this)"></label>';
+  h+='<button type="button" class="btn" style="margin-left:auto;padding:7px 13px;font-size:12.5px" onclick="gstSaveDayItem()">'+svg('plus',14)+' Añadir al día</button>';
+  h+='</div><div class="gst-thumbs" id="gst-day-fprev"></div></div></div>';
+
+  /* Listado de elementos del día */
+  if(!arr.length){
+    h+='<div style="text-align:center;color:var(--mut);font-size:13px;padding:14px 6px">Sin apuntes ni pagos en este día.</div>';
+  }else{
+    h+='<div class="bn-list">';
+    arr.forEach(function(it,idx){
+      var isRec=(it.tipo==='rec'), isPg=(it.tipo==='pago');
+      var brd=isPg?'var(--green)':(isRec?'var(--gold2)':'#5fa8ff');
+      var bdg=isPg?'PAGO / RECIBO':(isRec?'RECORDATORIO':'APUNTE');
+      h+='<div class="bn-card" style="border-left-color:'+brd+'">';
+      h+='<div class="bn-top"><span class="cd-pill '+(isPg?'cd-p-L':(isRec?'cd-p-G':'cd-p-norm'))+'">'+bdg+(it.hora?' · '+esc(it.hora):'')+'</span>';
+      h+='<div style="display:flex;gap:5px;align-items:center">';
+      if(isRec){
+        h+='<label style="display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--mut);cursor:pointer"><input type="checkbox" '+(it.done?'checked':'')+' onchange="gstTogDayDone(\''+k+'\','+idx+')" style="width:16px;height:16px;accent-color:var(--green)"> Hecho</label>';
+      }
+      if(isPg&&it.recId){
+        h+='<button type="button" class="btn sec" style="padding:4px 8px;font-size:11.5px" onclick="gstOpenRecById(\''+esc(it.recId)+'\')">Ver recibo</button>';
+      }
+      h+='<button type="button" class="btn sec ico" style="padding:4px 7px" onclick="gstDelDayItem(\''+k+'\','+idx+')" title="Eliminar">'+svg('trash',13)+'</button>';
+      h+='</div></div>';
+      h+='<div style="font-size:13.5px;color:#eef3fa;white-space:pre-wrap;line-height:1.4;'+(it.done?'text-decoration:line-through;opacity:.65':'')+'">'+esc(it.texto||'')+'</div>';
+      if(it.fotos&&it.fotos.length){
+        h+='<div class="gst-thumbs">'+it.fotos.map(function(src){
+          return '<div class="gst-thumb" onclick="gstZoomImg(\''+src+'\')"><img src="'+src+'" alt="Foto"></div>';
+        }).join('')+'</div>';
+      }
+      h+='</div>';
+    });
+    h+='</div>';
+  }
+  $('gst-day-panel').innerHTML=h;
+  gstRenderDayPhotoPrev();
+}
+
+function gstCompressImg(file,cb){
+  var rd=new FileReader();
+  rd.onload=function(e){
+    var img=new Image();
+    img.onload=function(){
+      var maxW=900, w=img.width, h=img.height;
+      if(w>maxW){h=Math.round(h*(maxW/w));w=maxW;}
+      var cv=document.createElement('canvas');
+      cv.width=w;cv.height=h;
+      cv.getContext('2d').drawImage(img,0,0,w,h);
+      cb(cv.toDataURL('image/jpeg',0.72));
+    };
+    img.src=e.target.result;
+  };
+  rd.readAsDataURL(file);
+}
+
+function gstAddDayPhotos(inp){
+  var files=Array.prototype.slice.call(inp.files||[]);
+  if(!files.length)return;
+  files.forEach(function(f){
+    gstCompressImg(f,function(dataUrl){
+      gstState.dayPhotos.push(dataUrl);
+      gstRenderDayPhotoPrev();
+    });
+  });
+  inp.value='';
+}
+
+function gstRenderDayPhotoPrev(){
+  var box=$('gst-day-fprev');
+  if(!box)return;
+  box.innerHTML=gstState.dayPhotos.map(function(src,i){
+    return '<div class="gst-thumb"><img src="'+src+'" alt="Foto"><button type="button" onclick="gstState.dayPhotos.splice('+i+',1);gstRenderDayPhotoPrev()">×</button></div>';
+  }).join('');
+}
+
+function gstSaveDayItem(){
+  var txt=($('gd-txt')?$('gd-txt').value:'').trim();
+  var tipo=($('gd-tipo')?$('gd-tipo').value:'apunte');
+  var hora=($('gd-hora')?$('gd-hora').value:'');
+  if(!txt&&!gstState.dayPhotos.length){banner('Escribe un texto o adjunta una foto.','');return;}
+  var arr=gstDayArr(gstState.selKey);
+  arr.push({
+    id:'gd_'+Date.now(),
+    tipo:tipo,
+    hora:hora,
+    texto:txt||'(Foto adjunta)',
+    fotos:gstState.dayPhotos.slice(),
+    done:0,
+    nt:0
+  });
+  gstState.dayPhotos=[];
+  save();
+  gstRenderCal();
+  gstRenderDay();
+  dueCheck();
+  banner('Guardado en el calendario.','');
+}
+
+function gstTogDayDone(k,idx){
+  var it=gstDayArr(k)[idx];
+  if(!it)return;
+  it.done=it.done?0:1;
+  save();
+  gstRenderDay();
+}
+
+function gstDelDayItem(k,idx){
+  if(!confirm('¿Eliminar este apunte del calendario?'))return;
+  var gd=gstData();
+  var arr=gstDayArr(k);
+  arr.splice(idx,1);
+  if(!arr.length)delete gd.days[k];
+  save();
+  gstRenderCal();
+  gstRenderDay();
+}
+
+function gstZoomImg(src){
+  $('modal').innerHTML='<div class="mb" style="text-align:center"><img src="'+src+'" style="max-width:100%;max-height:72vh;border-radius:10px;border:1px solid var(--line)"><div style="margin-top:10px"><button type="button" class="btn" style="width:100%" onclick="$(\'modal\').classList.add(\'hide\')">Cerrar</button></div></div>';
+  $('modal').classList.remove('hide');
+}
+
+/* ==================== RECIBOS Y PAGOS (MRD · SIN LOGO GAO) ==================== */
+function gstRecShow(view){
+  $('gst-rec-list-view').classList.toggle('hide',view!=='list');
+  $('gst-rec-form-view').classList.toggle('hide',view!=='form');
+  $('gst-rec-detail-view').classList.toggle('hide',view!=='detail');
+  if(view==='list')gstRenderRecList();
+  window.scrollTo(0,0);
+}
+
+function gstSetRecMet(m){
+  gstState.recMet=m;
+  var opts=[
+    {id:'Efectivo',t:'Efectivo',s:'Recibo con firmas y PDF',i:'eur',cl:'c-gold'},
+    {id:'Transferencia',t:'Transferencia',s:'Registro bancario + apunte',i:'clip',cl:'c-blue'},
+    {id:'Bizum',t:'Bizum',s:'Pago móvil + apunte',i:'bolt',cl:'c-green'}
+  ];
+  $('gst-met-opts').innerHTML=opts.map(function(o){
+    return '<div class="pc-opt'+(gstState.recMet===o.id?' on':'')+'" onclick="gstSetRecMet(\''+o.id+'\')"><div class="oi '+o.cl+'">'+svg(o.i,16)+'</div><div><b>'+o.t+'</b><small>'+o.s+'</small></div></div>';
+  }).join('');
+  var sb=$('gst-sig-block');
+  if(sb)sb.classList.toggle('hide',m!=='Efectivo');
+}
+
+function gstRecNewForDay(k){
+  gstSetTab('rec');
+  gstRecNew(k);
+}
+
+function gstRecNew(fechaKey){
+  var gd=gstData();
+  gstState.recEditId=null;
+  gstState.sigs={pag:'',mrd:''};
+  var now=new Date();
+  var defDate=fechaKey||key(now.getFullYear(),now.getMonth(),now.getDate());
+  $('gst-rf-title').textContent='Nuevo pago / recibo';
+  $('gst-rf-num').textContent='Recibo nº MRD-'+now.getFullYear()+'-'+pad(gd.nextRec||1);
+  $('gr-fecha').value=defDate;
+  $('gr-imp').value='';
+  $('gr-nom').value='';
+  $('gr-dni').value='';
+  $('gr-tel').value='';
+  $('gr-con').value='';
+  $('gr-obs').value='';
+  gstSetRecMet('Efectivo');
+  ['pag','mrd'].forEach(function(id){
+    $('gst-body-'+id).classList.add('hide');
+    $('gst-st-'+id).textContent='Pendiente';
+    $('gst-st-'+id).className='sig-st';
+  });
+  gstRecShow('form');
+}
+
+function gstRecEdit(id){
+  var r=gstData().recibos.filter(function(x){return x.id===id})[0];
+  if(!r)return;
+  gstState.recEditId=r.id;
+  gstState.sigs={pag:r.sigPag||'',mrd:r.sigMrd||''};
+  $('gst-rf-title').textContent='Editar pago / recibo';
+  $('gst-rf-num').textContent='Recibo nº '+r.num;
+  $('gr-fecha').value=r.fecha||'';
+  $('gr-imp').value=r.importe||'';
+  $('gr-nom').value=r.pagador||'';
+  $('gr-dni').value=r.dni||'';
+  $('gr-tel').value=r.tel||'';
+  $('gr-con').value=r.concepto||'';
+  $('gr-obs').value=r.obs||'';
+  gstSetRecMet(r.metodo||'Efectivo');
+  ['pag','mrd'].forEach(function(k){
+    $('gst-body-'+k).classList.add('hide');
+    var has=!!gstState.sigs[k];
+    $('gst-st-'+k).textContent=has?'Firmado':'Pendiente';
+    $('gst-st-'+k).className='sig-st'+(has?' ok':'');
+  });
+  gstRecShow('form');
+}
+
+/* Canvas de firma táctil para recibos */
+var _gstPads={};
+function gstInitPad(who){
+  var cv=$('gst-cv-'+who);
+  if(!cv)return;
+  var rect=cv.getBoundingClientRect();
+  var w=Math.max(260,Math.floor(rect.width||300));
+  if(cv.width!==w||cv.height!==155){cv.width=w;cv.height=155;}
+  var ctx=cv.getContext('2d');
+  ctx.fillStyle='#ffffff';
+  ctx.fillRect(0,0,cv.width,cv.height);
+  if(gstState.sigs[who]){
+    var im=new Image();
+    im.onload=function(){ctx.drawImage(im,0,0,cv.width,cv.height);};
+    im.src=gstState.sigs[who];
+  }
+  if(_gstPads[who])return;
+  _gstPads[who]={drawing:false,dirty:false};
+  function pos(ev){
+    var r=cv.getBoundingClientRect();
+    var p=ev.touches?ev.touches[0]:ev;
+    return {x:(p.clientX-r.left)*(cv.width/r.width),y:(p.clientY-r.top)*(cv.height/r.height)};
+  }
+  function start(ev){
+    if(ev.cancelable)ev.preventDefault();
+    _gstPads[who].drawing=true;
+    _gstPads[who].dirty=true;
+    var p=pos(ev);
+    ctx.strokeStyle='#0a1324';ctx.lineWidth=2.3;ctx.lineCap='round';ctx.lineJoin='round';
+    ctx.beginPath();ctx.moveTo(p.x,p.y);
+  }
+  function move(ev){
+    if(!_gstPads[who].drawing)return;
+    if(ev.cancelable)ev.preventDefault();
+    var p=pos(ev);
+    ctx.lineTo(p.x,p.y);ctx.stroke();
+  }
+  function end(){_gstPads[who].drawing=false;}
+  cv.addEventListener('touchstart',start,{passive:false});
+  cv.addEventListener('touchmove',move,{passive:false});
+  cv.addEventListener('touchend',end);
+  cv.addEventListener('mousedown',start);
+  cv.addEventListener('mousemove',move);
+  window.addEventListener('mouseup',end);
+}
+
+function gstSigToggle(who){
+  var body=$('gst-body-'+who);
+  body.classList.toggle('hide');
+  if(!body.classList.contains('hide'))setTimeout(function(){gstInitPad(who);},30);
+}
+function gstSigClear(who){
+  gstState.sigs[who]='';
+  var cv=$('gst-cv-'+who);
+  if(cv){var ctx=cv.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,cv.width,cv.height);}
+  if(_gstPads[who])_gstPads[who].dirty=false;
+  $('gst-st-'+who).textContent='Pendiente';
+  $('gst-st-'+who).className='sig-st';
+}
+function gstSigConfirm(who){
+  var cv=$('gst-cv-'+who);
+  if(!cv)return;
+  gstState.sigs[who]=cv.toDataURL('image/png');
+  $('gst-st-'+who).textContent='Firmado';
+  $('gst-st-'+who).className='sig-st ok';
+  $('gst-body-'+who).classList.add('hide');
+}
+
+function gstRecSave(){
+  var fecha=($('gr-fecha').value||'').trim();
+  var imp=parseFloat(String($('gr-imp').value||'').replace(',','.'));
+  var nom=($('gr-nom').value||'').trim();
+  var con=($('gr-con').value||'').trim();
+  if(!fecha||!nom||!con||isNaN(imp)||imp<=0){
+    banner('Completa fecha, importe, pagador y concepto.','');return;
+  }
+  var gd=gstData();
+  var isEdit=!!gstState.recEditId;
+  var r;
+  if(isEdit){
+    r=gd.recibos.filter(function(x){return x.id===gstState.recEditId})[0];
+  }
+  if(!r){
+    var yr=fecha.slice(0,4)||String((new Date()).getFullYear());
+    var num='MRD-'+yr+'-'+pad(gd.nextRec||1);
+    gd.nextRec=(gd.nextRec||1)+1;
+    r={id:'rec_'+Date.now(),num:num,creado:new Date().toISOString()};
+    gd.recibos.unshift(r);
+  }
+  r.fecha=fecha;
+  r.importe=imp;
+  r.metodo=gstState.recMet;
+  r.pagador=nom;
+  r.dni=($('gr-dni').value||'').trim().toUpperCase();
+  r.tel=($('gr-tel').value||'').trim();
+  r.concepto=con;
+  r.obs=($('gr-obs').value||'').trim();
+  r.emisor='MRD';
+  r.sigPag=(r.metodo==='Efectivo')?(gstState.sigs.pag||''):'';
+  r.sigMrd=(r.metodo==='Efectivo')?(gstState.sigs.mrd||''):'';
+
+  /* Crear o actualizar apunte automático en el calendario del día del pago */
+  Object.keys(gd.days).forEach(function(dk){
+    var a=gd.days[dk];
+    if(Array.isArray(a)){
+      gd.days[dk]=a.filter(function(it){return it.recId!==r.id;});
+      if(!gd.days[dk].length)delete gd.days[dk];
+    }
+  });
+  var dayArr=gstDayArr(r.fecha);
+  dayArr.push({
+    id:'gd_rec_'+r.id,
+    recId:r.id,
+    tipo:'pago',
+    hora:'',
+    texto:'['+r.metodo+'] '+eur(r.importe)+' · '+r.pagador+' — '+r.concepto+(r.obs?('\nObs.: '+r.obs):''),
+    fotos:[],
+    done:0,
+    nt:1
+  });
+
+  save();
+  banner('Recibo guardado y añadido al calendario ('+r.fecha+').','');
+  gstOpenRecDetail(r.id);
+}
+
+function gstOpenRecById(id){
+  gstSetTab('rec');
+  gstOpenRecDetail(id);
+}
+
+function gstRenderRecList(){
+  var gd=gstData();
+  var q=($('gst-rec-q')?$('gst-rec-q').value:'').trim().toLowerCase();
+  var fm=($('gst-rec-fmet')?$('gst-rec-fmet').value:'');
+  var list=gd.recibos.filter(function(r){
+    if(fm&&r.metodo!==fm)return false;
+    if(!q)return true;
+    return ((r.num||'')+' '+(r.pagador||'')+' '+(r.dni||'')+' '+(r.concepto||'')+' '+(r.obs||'')).toLowerCase().indexOf(q)>=0;
+  });
+  var sum=list.reduce(function(a,x){return a+(parseFloat(x.importe)||0);},0);
+  $('gst-rec-tot').textContent=list.length+' recibo'+(list.length===1?'':'s')+' · '+eur(sum);
+
+  if(!list.length){
+    $('gst-rec-cards').innerHTML='<div class="card" style="text-align:center;color:var(--mut);padding:24px 14px">No hay recibos registrados todavía.</div>';
+    return;
+  }
+  $('gst-rec-cards').innerHTML=list.map(function(r){
+    var mCls=r.metodo==='Efectivo'?'cd-p-G':(r.metodo==='Bizum'?'cd-p-L':'cd-p-norm');
+    var h='<div class="bn-card" style="border-left-color:'+(r.metodo==='Efectivo'?'var(--gold2)':'var(--green)')+';cursor:pointer" onclick="gstOpenRecDetail(\''+r.id+'\')">';
+    h+='<div class="bn-top"><span class="cd-code" style="font-size:13px">'+esc(r.num)+'</span><div style="display:flex;gap:5px;align-items:center"><span class="cd-pill '+mCls+'">'+esc(r.metodo)+'</span><span class="cd-pill cd-p-eur">'+eur(r.importe)+'</span></div></div>';
+    h+='<div style="font-size:15px;font-weight:700;color:#fff;margin-bottom:2px">'+esc(r.pagador)+(r.dni?' <small style="color:var(--mut);font-weight:500">('+esc(r.dni)+')</small>':'')+'</div>';
+    h+='<div style="font-size:13px;color:#cfd9ea">'+esc(r.concepto)+'</div>';
+    h+='<div style="font-size:11.5px;color:var(--mut);margin-top:5px">Fecha: '+esc(r.fecha)+(r.obs?' · Obs.: '+esc(r.obs):'')+'</div>';
+    h+='</div>';
+    return h;
+  }).join('');
+}
+
+function gstOpenRecDetail(id){
+  var r=gstData().recibos.filter(function(x){return x.id===id})[0];
+  if(!r){gstRecShow('list');return;}
+  var h='<div class="pc-card">';
+  h+='<div class="bar" style="flex-wrap:wrap;margin-bottom:10px"><div><h3 style="margin:0;font-size:16px">Recibo '+esc(r.num)+'</h3><div style="font-size:12px;color:var(--mut)">Fecha: '+esc(r.fecha)+' · Método: <b style="color:var(--gold2)">'+esc(r.metodo)+'</b></div></div>';
+  h+='<div style="display:flex;gap:6px;flex-wrap:wrap">';
+  h+='<button type="button" class="btn" style="padding:6px 11px;font-size:12px" onclick="gstPrintRec(\''+r.id+'\')">🖨 Generar PDF</button>';
+  h+='<button type="button" class="btn sec" style="padding:6px 10px;font-size:12px" onclick="gstRecEdit(\''+r.id+'\')">Editar</button>';
+  h+='<button type="button" class="btn red" style="padding:6px 10px;font-size:12px" onclick="gstRecDel(\''+r.id+'\')">'+svg('trash',13)+'</button>';
+  h+='<button type="button" class="btn sec" style="padding:6px 10px;font-size:12px" onclick="gstRecShow(\'list\')">Volver</button>';
+  h+='</div></div>';
+
+  /* Vista previa limpia tipo recibo MRD sin logo GAO */
+  h+='<div style="background:#fff;color:#111;border-radius:10px;padding:16px;font-family:system-ui,sans-serif;font-size:13px;line-height:1.45">';
+  h+='<div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #162844;padding-bottom:8px;margin-bottom:12px">';
+  h+='<div><div style="font-size:17px;font-weight:800;color:#162844;letter-spacing:.04em">RECIBO DE PAGO</div><div style="font-size:12px;color:#4a5568">Receptor: <b>MRD</b></div></div>';
+  h+='<div style="text-align:right"><div style="font-weight:700;color:#162844">Nº '+esc(r.num)+'</div><div style="font-size:12px;color:#4a5568">Fecha: '+esc(r.fecha)+'</div></div></div>';
+  h+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;background:#f7f9fc;padding:10px;border-radius:8px;border:1px solid #d5dde8">';
+  h+='<div><small style="color:#556;text-transform:uppercase;font-size:10px;display:block">Recibí de</small><b>'+esc(r.pagador)+'</b>'+(r.dni?'<br><small>DNI/NIE: '+esc(r.dni)+'</small>':'')+(r.tel?'<br><small>Tel.: '+esc(r.tel)+'</small>':'')+'</div>';
+  h+='<div style="text-align:right"><small style="color:#556;text-transform:uppercase;font-size:10px;display:block">Importe ('+esc(r.metodo)+')</small><b style="font-size:19px;color:#162844">'+eur(r.importe)+'</b></div></div>';
+  h+='<div style="margin-bottom:8px"><small style="color:#556;text-transform:uppercase;font-size:10px;display:block">Concepto</small><div>'+esc(r.concepto)+'</div></div>';
+  if(r.obs)h+='<div style="margin-bottom:10px;padding:8px;background:#f7f9fc;border-left:3px solid #c89d3c;border-radius:4px"><small style="color:#556;text-transform:uppercase;font-size:10px;display:block">Observaciones</small><div style="white-space:pre-wrap">'+esc(r.obs)+'</div></div>';
+  if(r.metodo==='Efectivo'||r.sigPag||r.sigMrd){
+    h+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;padding-top:10px;border-top:1px solid #d5dde8;text-align:center">';
+    h+='<div><div style="font-size:11px;font-weight:700;color:#162844;margin-bottom:4px">Firma pagador ('+esc(r.pagador)+')</div>'+(r.sigPag?'<img src="'+r.sigPag+'" style="max-height:68px;border:1px solid #e2e8f0;border-radius:4px">':'<div style="height:56px;border-bottom:1px solid #999"></div>')+'</div>';
+    h+='<div><div style="font-size:11px;font-weight:700;color:#162844;margin-bottom:4px">Firma receptor (MRD)</div>'+(r.sigMrd?'<img src="'+r.sigMrd+'" style="max-height:68px;border:1px solid #e2e8f0;border-radius:4px">':'<div style="height:56px;border-bottom:1px solid #999"></div>')+'</div>';
+    h+='</div>';
+  }
+  h+='</div></div>';
+  $('gst-rec-detail-view').innerHTML=h;
+  gstRecShow('detail');
+}
+
+function gstRecDel(id){
+  if(!confirm('¿Eliminar este recibo y su apunte del calendario?'))return;
+  var gd=gstData();
+  gd.recibos=gd.recibos.filter(function(x){return x.id!==id;});
+  Object.keys(gd.days).forEach(function(dk){
+    var a=gd.days[dk];
+    if(Array.isArray(a)){
+      gd.days[dk]=a.filter(function(it){return it.recId!==id;});
+      if(!gd.days[dk].length)delete gd.days[dk];
+    }
+  });
+  save();
+  banner('Recibo eliminado.','');
+  gstRecShow('list');
+}
+
+function gstPrintRec(id){
+  var r=gstData().recibos.filter(function(x){return x.id===id})[0];
+  if(!r)return;
+  var w=window.open('','_blank','width=820,height=680');
+  if(!w){banner('Permite ventanas emergentes para generar el PDF.','');return;}
+  var docHtml='<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Recibo '+esc(r.num)+'</title><style>'
+    +'body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1a202c;margin:28px;line-height:1.45}'
+    +'.box{max-width:700px;margin:0 auto;border:1.5px solid #162844;border-radius:10px;padding:24px}'
+    +'.hd{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2.5px solid #162844;padding-bottom:12px;margin-bottom:18px}'
+    +'.tit{font-size:21px;font-weight:800;color:#162844;letter-spacing:.04em}'
+    +'.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:#f7f9fc;border:1px solid #cbd5e1;border-radius:8px;padding:14px;margin-bottom:16px}'
+    +'.lbl{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:#64748b;font-weight:700;display:block;margin-bottom:3px}'
+    +'.imp{font-size:24px;font-weight:800;color:#162844}'
+    +'.sec{margin-bottom:14px;padding:10px 12px;border:1px solid #e2e8f0;border-radius:7px}'
+    +'.obs{border-left:4px solid #c89d3c;background:#fffdf7}'
+    +'.sigs{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:26px;padding-top:14px;border-top:1px solid #cbd5e1;text-align:center}'
+    +'.sigs img{max-height:90px;max-width:100%;display:block;margin:6px auto}'
+    +'.line{height:64px;border-bottom:1px solid #64748b;margin:8px 16px 4px}'
+    +'@media print{.noprint{display:none}body{margin:10mm}}'
+    +'</style></head><body><div class="box">'
+    +'<div class="hd"><div><div class="tit">RECIBO DE PAGO</div><div style="font-size:13px;color:#475569;margin-top:2px">Receptor / Emisor: <b>MRD</b></div></div>'
+    +'<div style="text-align:right"><div style="font-size:15px;font-weight:800;color:#162844">Nº '+esc(r.num)+'</div><div style="font-size:13px;color:#475569">Fecha: '+esc(r.fecha)+'</div><div style="font-size:12px;color:#475569">Forma de pago: <b>'+esc(r.metodo)+'</b></div></div></div>'
+    +'<div class="grid"><div><span class="lbl">Recibí de</span><div style="font-size:15px;font-weight:700">'+esc(r.pagador)+'</div>'+(r.dni?'<div style="font-size:12.5px;color:#475569">DNI / NIE: '+esc(r.dni)+'</div>':'')+(r.tel?'<div style="font-size:12.5px;color:#475569">Teléfono: '+esc(r.tel)+'</div>':'')+'</div>'
+    +'<div style="text-align:right"><span class="lbl">Cantidad recibida</span><div class="imp">'+eur(r.importe)+'</div></div></div>'
+    +'<div class="sec"><span class="lbl">En concepto de</span><div style="font-size:14px">'+esc(r.concepto)+'</div></div>'
+    +(r.obs?'<div class="sec obs"><span class="lbl">Observaciones</span><div style="font-size:13px;white-space:pre-wrap">'+esc(r.obs)+'</div></div>':'')
+    +'<div class="sigs"><div><span class="lbl">Firma de quien realiza el pago</span>'+(r.sigPag?'<img src="'+r.sigPag+'">':'<div class="line"></div>')+'<div style="font-size:12px;color:#334155">'+esc(r.pagador)+'</div></div>'
+    +'<div><span class="lbl">Firma del receptor</span>'+(r.sigMrd?'<img src="'+r.sigMrd+'">':'<div class="line"></div>')+'<div style="font-size:12px;color:#334155"><b>MRD</b></div></div></div>'
+    +'<div class="noprint" style="text-align:center;margin-top:20px"><button onclick="window.print()" style="padding:10px 22px;font-size:14px;font-weight:700;background:#162844;color:#fff;border:0;border-radius:8px;cursor:pointer">Guardar como PDF / Imprimir</button></div>'
+    +'</div></body></html>';
+  w.document.open();w.document.write(docHtml);w.document.close();
+  setTimeout(function(){try{w.focus();w.print();}catch(e){}},300);
 }
 
 </script>
